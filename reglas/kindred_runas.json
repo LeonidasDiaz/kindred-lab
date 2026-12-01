@@ -22,7 +22,8 @@
           "SuddenImpact",
           "TreasureHunter"
         ],
-        "fila_3": "CutDown"
+        "fila_3": "CutDown",
+        "nota": "Mientras dura la prueba de Brujería, la secundaria es Brujería (Concentración Absoluta + Caminata Sobre Agua), y Dominación contra mucho poke."
       }
     },
     {
@@ -73,7 +74,7 @@
           "Overgrowth"
         ]
       },
-      "estado": "hipotesis: 1 partida (victoria vs Maestro Yi); probar al menos 5"
+      "estado": "hipotesis: 2 partidas vs Maestro Yi (22/10 victoria, 23/11 derrota); probar al menos 5"
     }
   ],
   "notas": [

@@ -69,7 +69,7 @@ largas contra tanques.
 
 **Excepciones (hipótesis, probar al menos 5 partidas):**
 - Daño verdadero importante (Maestro Yi, Vayne, Fiora, Camille): **Crecimiento Excesivo** en lugar de
-  Inquebrantable. La vida sirve contra daño verdadero y agranda el escudo de Sterak.
+  Inquebrantable. La vida sirve contra daño verdadero y agranda el escudo de Sterak. 2 partidas vs Maestro Yi (22/10 victoria, 23/11 derrota); probar al menos 5.
 - Asesinos con poco control: Crecimiento Excesivo también puede rendir más que Inquebrantable.
 - Equipo casi todo de tanques sin burst: Corte aun con Valor.
 
