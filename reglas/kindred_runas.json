@@ -65,7 +65,7 @@
       "cambia": {
         "fila_3": "CutDown"
       },
-      "estado": "hipotesis: probar al menos 5 partidas antes de volverla regla"
+      "estado": "sin conteo: probar al menos 5 partidas"
     },
     {
       "cuando": "Con Valor, si el enemigo tiene daño verdadero importante (Maestro Yi, Vayne, Fiora, Camille): Crecimiento Excesivo en lugar de Inquebrantable. La vida sirve contra el daño verdadero y además agranda el escudo de Sterak (60% de la vida adicional). Contra mucho control, se queda Inquebrantable.",
@@ -74,16 +74,16 @@
           "Overgrowth"
         ]
       },
-      "estado": "hipotesis: 2 partidas vs Maestro Yi (22/10 victoria, 23/11 derrota); probar al menos 5"
+      "estado": "hipótesis (2: neutral; vs Maestro Yi, 22/10 victoria y 23/11 derrota); probar al menos 5"
     }
   ],
   "notas": [
     "La fila 3 sigue a la secundaria: Valor (me alcanzan, bajo de vida) -> La Última Batalla; Dominación (no me alcanzan, peleo con vida alta) -> Corte.",
-    "Esa relación es una hipótesis: validarla con 'partidas resumen' comparando La Última Batalla con Valor y Corte con Dominación, y llenando alcance_temprano en el registro.",
+    "Esa relación no tiene partidas que la midan (sin conteo): validarla con 'partidas resumen' comparando La Última Batalla con Valor y Corte con Dominación, y llenando alcance_temprano en el registro.",
     "Coraza Ósea (BonePlating) y Acondicionamiento (Conditioning) están en la misma fila de Valor: no se combinan.",
     "Acondicionamiento se activa a los 12 min. Si el daño que te mata en los primeros minutos es AD (p. ej. Lee Sin), Coraza Ósea protege antes.",
     "Revitalizar y Inquebrantable están en la misma fila: no se combinan. Revitalizar no mostró ventaja medible (su número incluye la curación a aliados y enemigos de tu definitiva).",
-    "Golpe de Gracia (CoupDeGrace) rindió poco (20 de daño por minuto frente a 70-115 de las demás de su fila).",
+    "Golpe de Gracia (CoupDeGrace) rindió poco en 1 partida (20 de daño por minuto frente a 70-115 de las demás de su fila).",
     "Inquebrantable con Coraza Ósea rindió mejor contra equipos con mucho control (p. ej. Rengar, Akali, Nautilus, Samira, Garen)."
   ]
 }

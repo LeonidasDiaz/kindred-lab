@@ -16,6 +16,23 @@ contra 0.4 en victorias; en toda la partida, 2.2 contra 0.8). El Barón y el 4º
 las partidas que ya ibas ganando o perdiendo: el oro al minuto 20 predice casi lo mismo. Con estas partidas no se ha medido
 una diferencia por las runas: el margen es de unos ±23 puntos.
 
+**Estados** (01/12/2026). Cada frase que dice qué hacer lleva uno entre corchetes, y el estado dice qué hacer con ella:
+- *[Decisión]*, con *(n a favor)* si alguna partida la apoya o *(sin datos)*: es tu criterio, adoptado aunque no
+  haya datos; se aplica siempre.
+- *[En prueba (n de meta)]*: se aplica en su caso mientras dura la prueba, y se anota el resultado.
+- *[Hipótesis (n: a favor / neutral / en contra)]*: se puede seguir, diciendo que es hipótesis.
+- *[Asociación (n)]*: es un dato, no una instrucción: va con el resultado en n casos, y no se sabe si es causa.
+- *[Dudosa (n)]*: no se recomienda, salvo en su caso exacto.
+- *[Descartada]*: no se usa.
+- *[Sin diferencia (n)]*: se midió en n partidas y no hay diferencia; si se sigue, se dice que los datos no la respaldan.
+- *[Sin conteo]*: nunca se midió; si se sigue, se dice que no tiene partidas.
+
+n son partidas (u objetivos, cuando lo dice), con conteos que ya estaban en este documento o en `reglas/*.json`.
+Cuando la partida que cuenta a favor es la misma de la que nació la hipótesis, se dice: *(1: a favor, la partida de
+origen)*. Las
+tablas conservan su propia columna de estado, y la sección 1 (rutina) es procedimiento, no reglas de juego. Resumen
+en [reglas_rapidas.md](reglas_rapidas.md).
+
 ---
 
 ## 1. Rutina después de cada partida
@@ -46,38 +63,41 @@ Detalle de todos los comandos en [uso.md](uso.md).
 
 ## 2. Reglas de runas
 
-**Fijas:** Precisión + Triunfo + Leyenda: Celeridad.
+**Fijas:** Precisión + Triunfo + Leyenda: Celeridad. *[Decisión (sin datos)]*
 
-**Pregunta 1: ¿alguien te puede alcanzar sin fallar en los primeros 5 minutos?**
+**Pregunta 1: ¿alguien te puede alcanzar sin fallar en los primeros 5 minutos?** *[Decisión (sin datos)]*
 
 | ¿Te alcanzan sin fallar? | Secundaria | Fila 3 de Precisión |
 |---|---|---|
 | Sí: alguien te alcanza sin fallar | **Valor**: Coraza Ósea (AD) o Acondicionamiento (AP) + Inquebrantable | **La Última Batalla** |
 | No: nadie | **Daño**: Dominación (Impacto Súbito + Cazador de Tesoros), o Brujería mientras dura la prueba | **Corte** |
 
-**Valor solo si alguien te alcanza sin fallar:** una habilidad que no se puede esquivar, como la W de Pantheon, el R
-de Jarvan o la W de Ryze. Si nadie te alcanza así, ve a daño (Brujería mientras dura la prueba; Dominación contra
-mucho poke), aunque el jungla enemigo sea de presión temprana. Valor "por si acaso" te quita las partidas donde el
+La fila 3 que va con cada secundaria (La Última Batalla con Valor, Corte con daño) va aparte *[Sin conteo]*: falta
+compararla con `partidas resumen`, como dicen las notas de `kindred_runas.json`.
+
+**Valor solo si alguien te alcanza sin fallar:** *[Decisión (sin datos)]* Una habilidad que no se puede esquivar, como la W de Pantheon, el R
+de Jarvan o la W de Ryze. Si nadie te alcanza así, ve a daño (Brujería mientras dura la prueba *[En prueba (1 de 8 a 10)]*; Dominación contra
+mucho poke *[Decisión (sin datos)]*), aunque el jungla enemigo sea de presión temprana. Valor "por si acaso" te quita las partidas donde el
 daño rinde. Ejemplo: el 30/10, contra Viego, Lux y Seraphine, elegiste Valor sin que nadie te
 alcanzara sin fallar.
 
-**Pregunta 2 (solo con Valor): ¿qué daño te mata temprano?** AD → Coraza Ósea. AP → Acondicionamiento.
+**Pregunta 2 (solo con Valor): ¿qué daño te mata temprano?** *[Decisión (sin datos)]* AD → Coraza Ósea. AP → Acondicionamiento.
 Acondicionamiento no actúa hasta el minuto 12; si el peligro temprano es AD (p. ej. Lee Sin), Coraza Ósea.
 
-**Pregunta 3: ¿cómo serán las peleas?** Estrategia Ofensiva por defecto; Cadencia Letal solo en peleas
+**Pregunta 3: ¿cómo serán las peleas?** *[Decisión (sin datos)]* Estrategia Ofensiva por defecto; Cadencia Letal solo en peleas
 largas contra tanques.
 
 **Excepciones (hipótesis, probar al menos 5 partidas):**
-- Daño verdadero importante (Maestro Yi, Vayne, Fiora, Camille): **Crecimiento Excesivo** en lugar de
+- *[Hipótesis (2: neutral, 1 victoria y 1 derrota)]* Daño verdadero importante (Maestro Yi, Vayne, Fiora, Camille): **Crecimiento Excesivo** en lugar de
   Inquebrantable. La vida sirve contra daño verdadero y agranda el escudo de Sterak. 2 partidas vs Maestro Yi (22/10 victoria, 23/11 derrota); probar al menos 5.
-- Asesinos con poco control: Crecimiento Excesivo también puede rendir más que Inquebrantable.
-- Equipo casi todo de tanques sin burst: Corte aun con Valor.
+- *[Sin conteo]* Asesinos con poco control: Crecimiento Excesivo también puede rendir más que Inquebrantable.
+- *[Sin conteo]* Equipo casi todo de tanques sin burst: Corte aun con Valor.
 
 **Fragmento de defensa (hipótesis):**
-- Valor (te alcanzan temprano): **vida plana (65)**.
-- Dominación (nadie te alcanza): **vida escalable (10 a 180 según nivel)**; supera a la plana hacia el nivel 7 y
+- *[Sin conteo]* Valor (te alcanzan temprano): **vida plana (65)**.
+- *[Sin conteo]* Dominación (nadie te alcanza): **vida escalable (10 a 180 según nivel)**; supera a la plana hacia el nivel 7 y
   también agranda el escudo de Sterak. Confirma los valores en el cliente.
-- Mucho control que no sea levantamiento ni supresión: **tenacidad 15%**. Las fuentes de tenacidad se multiplican
+- *[Sin conteo]* Mucho control que no sea levantamiento ni supresión: **tenacidad 15%**. Las fuentes de tenacidad se multiplican
   (Mercurio + fragmento = 40.5%, no 45%) y no reducen levantamientos, supresión ni estasis.
 
 **Mecánicas que aprendimos:**
@@ -118,7 +138,7 @@ Estas tablas mezclan filtros y se rehacen con uno solo después de la prueba de 
 **Cuidado al leerlo: se mezclan épocas.** El 59% de Dominación viene casi todo de marzo (20 de 28, una buena racha).
 En el mismo mes la diferencia casi desaparece: **octubre, Valor 13 de 29 (45%) y Dominación 6 de 11 (55%)**, y en
 octubre Dominación solo va en partidas donde nadie te alcanza. **No hay evidencia de que una secundaria gane más que
-la otra.** Se queda la regla de la Pregunta 1, con Impacto Súbito en lugar de Recuerdos Macabros (la visión no
+la otra.** Se queda la regla de la Pregunta 1 *[Decisión (sin datos)]*, con Impacto Súbito en lugar de Recuerdos Macabros *[Decisión (sin datos)]* (la visión no
 separa tus victorias de tus derrotas; ver sección 5).
 
 Al 29/10 Brujería (Concentración Absoluta + Caminata Sobre Agua) no aparecía en ninguna partida de Solo/Dúo; la
@@ -138,6 +158,11 @@ prueba empezó el 01/11 y lleva 1 partida.
 | Inquebrantable | 11 | 5 | 88 s con resistencias | – |
 | Crecimiento Excesivo | 2 | 2 | 172 de vida | – |
 
+Crecimiento Excesivo: al 23/10 el registro tiene 5 partidas con esta runa, 2 victorias y 3 derrotas (derrotas el
+14/10, 16/10 y 17/10; victorias el 22/10 y el 23/10). Las 2 de esta tabla son esas 2 victorias: la tabla salió de
+las 16 partidas que tenían estadísticas de runas al 23/10, no de todo el registro. La del 22/10, contra Maestro Yi,
+cuenta en esta tabla y también en la excepción de daño verdadero de arriba.
+
 - Estrategia Ofensiva es tu runa más fuerte (15 partidas). Golpe de Gracia y Cadencia Letal rindieron muy poco en
   esta tabla, pero es 1 partida de cada una; con más partidas, Cadencia Letal ganó 10 de 16 (tabla de arriba).
 - La Última Batalla rinde más en derrotas (pasas más tiempo con poca vida); por eso su número no la compara
@@ -155,78 +180,79 @@ Lista completa y editable en [`reglas/kindred_objetos.json`](../reglas/kindred_o
 
 | Contra | Objeto | Estado |
 |---|---|---|
-| Sobre todo críticos (Caitlyn, Jhin); su pasiva no hace nada contra habilidades | Presagio de Randuin | hipótesis (1 partida a favor) |
-| Luchadores que se pegan (Darius, Mundo, Garen, Sett, Aatrox) | Randuin; segunda opción, Danza de la Muerte (por AD, armadura y curación con derribos) | Danza: hipótesis |
-| Daño mágico repartido o un combo AP | Fauces de Malmortius | hipótesis (1 partida a favor); la misma que Filo de la Noche |
+| Sobre todo críticos (Caitlyn, Jhin); su pasiva no hace nada contra habilidades | Presagio de Randuin | sin conteo: la partida a favor fue por la activa, contra Briar (fila de luchadores) |
+| Luchadores que se pegan (Darius, Mundo, Garen, Sett, Aatrox) | Randuin; segunda opción, Danza de la Muerte (por AD, armadura y curación con derribos) | Randuin: hipótesis (1: a favor de la activa, contra Briar); Danza: hipótesis (1: a favor por impresión, en una derrota) |
+| Daño mágico repartido (varios AP, ninguno muy fedeado) | Fauces de Malmortius | hipótesis (1 partida a favor); la misma que Filo de la Noche |
 | Una habilidad que abre el combo: asesinos AD (Zed, Talon, Pantheon, Kha'Zix, Qiyana), atadura, marca | Filo de la Noche | hipótesis (1 partida a favor), junto con Fauces |
-| Supresión (Malzahar, Warwick, Urgot) o ceguera (Teemo) | Cimitarra Mercurial | probado en 2 partidas, más tu regla de siempre contra Malzahar y Teemo |
-| Mago AP muy fedeado | Rukerno Kaénico | hipótesis |
-| AP con control, solo si vas atrás y sin otra RM | Al Filo de la Cordura | dudoso (3 partidas: quita daño frente al Rey Arruinado; el 02/11 sobró RM y faltó armadura). Las 3 son anteriores al arreglo del parche 16.22 ("Wit's End: Fixed failing to maintain 4 stacks", notas oficiales): no miden el objeto arreglado. Después del arreglo, 1 partida (25/11 vs Briar): comprada al minuto 24, sin muertes después |
-| Daño mezclado o mucho control; asesinos AD de letalidad que te matan de un combo | Guantelete de Sterak | hipótesis |
-| Equipo casi todo AD | Danza de la Muerte | hipótesis: hay que probarla. A distancia solo guarda el 10% del daño |
-| 2+ asesinos AD con poco control | Placa Hexperimental | hipótesis (neutral en 1 partida). Rinde menos a distancia desde el 16.20 |
-| Peleas en grupo donde aprovechan tu reaparición | Ángel Guardián | hipótesis |
+| Supresión (Malzahar, Warwick, Urgot) o ceguera (Teemo) | Cimitarra Mercurial | decisión (2 a favor): tu regla de siempre contra Malzahar y Teemo |
+| Mago AP muy fedeado | Rukerno Kaénico | sin conteo |
+| AP con control, solo si vas atrás y sin otra RM | Al Filo de la Cordura | sin conteo en su caso (AP con control) después del arreglo del 16.22: la única partida posterior, 25/11 vs Briar, fue fuera de su caso (equipo AD, comprada al minuto 24, la partida terminó al 27). Antes, 3 partidas (quita daño frente al Rey Arruinado; el 02/11 sobró RM y faltó armadura) que se mencionan pero no cuentan: son anteriores al arreglo del parche 16.22 ("Wit's End: Fixed failing to maintain 4 stacks", notas oficiales) y no miden el objeto arreglado |
+| Daño mezclado o mucho control; asesinos AD de letalidad que te matan de un combo | Guantelete de Sterak | hipótesis (1: a favor, daño mezclado, en una derrota; origen sin comprobar); contra asesinos que te matan de un combo, sin conteo |
+| Equipo casi todo AD | Danza de la Muerte | hipótesis (1: a favor por impresión, en una derrota): hay que probarla. A distancia solo guarda el 10% del daño |
+| 2+ asesinos AD con poco control | Placa Hexperimental | hipótesis (1: neutral). Rinde menos a distancia desde el 16.20 |
+| Peleas en grupo donde aprovechan tu reaparición | Ángel Guardián | sin conteo |
 
 **Reglas de decisión:**
-- **La selección decide runas y primer defensivo; el marcador, los siguientes.** Lo que lees del equipo enemigo en
+- *[Decisión (sin datos)]* **La selección decide runas y primer defensivo; el marcador, los siguientes.** Lo que lees del equipo enemigo en
   la selección elige tus runas y tu primer objeto defensivo. Los siguientes se deciden por quién te está pegando
   (marcador), porque el campeón engaña: el 02/11 el equipo parecía "de AP" (Lissandra, Fiddlesticks, Lux) y
   recibiste 74% de daño AD.
 - **Defensivo contra AD:**
-  - Críticos → **Randuin**. Su pasiva no hace nada contra habilidades.
-  - Luchadores que se pegan (Darius, Mundo, Garen, Sett, Aatrox) → **Randuin**; segunda opción, **Danza de la Muerte**
+  - *[Sin conteo]* Críticos → **Randuin**. Su pasiva no hace nada contra habilidades.
+  - *[Hipótesis (1: a favor de la activa, contra Briar)]* Luchadores que se pegan (Darius, Mundo, Garen, Sett, Aatrox) → **Randuin**; segunda opción, **Danza de la Muerte**
     (por AD, armadura y curación con derribos).
-  - Asesinos AD de letalidad (Zed, Talon, Pantheon, Kha'Zix, Qiyana) → **Filo de la Noche**; **Guantelete de
-    Sterak** si te matan de un combo (hipótesis). Danza de la Muerte no: a distancia solo guarda el 10% del daño.
-  - Danza sigue en hipótesis: hay que probarla.
-- **Fauces o Cordura:** ¿te mata un combo AP? → Fauces. ¿Te controlan y te bajan poco a poco? → Cordura.
-  ¿Ya llevas Sterak? → Cordura (Fauces y Sterak son Salvavidas, no se combinan).
-- **Botas (hipótesis, solo en partidas de Valor):** si en la selección alguien te alcanza sin fallar, botas
+  - Asesinos AD de letalidad (Zed, Talon, Pantheon, Kha'Zix, Qiyana) → **Filo de la Noche** *[Hipótesis (1: a favor, la misma partida que Fauces)]*; **Guantelete de
+    Sterak** si te matan de un combo *[Sin conteo]*. Danza de la Muerte no *[Descartada]*: a distancia solo guarda el 10% del daño.
+  - Danza, en general, *[Hipótesis (1: a favor por impresión, en una derrota)]*: hay que probarla.
+- **Contra AP:** ¿un mago AP fedeado te mata de un combo? → Rukerno *[Sin conteo]* (se combina con Sterak). ¿Daño mágico repartido,
+  nadie muy fedeado? → Fauces *[Hipótesis (1: a favor, la misma partida que Filo de la Noche)]*. ¿Te controlan y te bajan poco a poco? → Cordura *[Sin conteo en su caso después del arreglo del 16.22]*. ¿Ya llevas Sterak? → Rukerno o
+  Cordura, no Fauces *[Decisión (sin datos)]* (Fauces y Sterak son Salvavidas, no se combinan).
+- *[Hipótesis (1: a favor, la partida de origen)]* **Botas (solo en partidas de Valor):** si en la selección alguien te alcanza sin fallar, botas
   defensivas en vez de Grebas del Berserker. **Punteras de Acero Revestidas** si te matan golpes físicos de ataques
   básicos con poco control. **Botas de Mercurio** si el daño es mágico, o si te mata quedarte quieto bajo control
   aunque el daño sea físico (1 partida: 25/11 contra Briar). La tenacidad no reduce levantamientos ni supresión.
   Grebas del Berserker cuando nadie te alcanza.
-- **Varios enemigos con daño distinto → vida (hipótesis, 2 partidas: 23/11 contra Maestro Yi y Ezreal; 23/11
+- *[Hipótesis (2: a favor, las partidas de origen)]* **Varios enemigos con daño distinto → vida (2 partidas: 23/11 contra Maestro Yi y Ezreal; 23/11
   contra Illaoi, Ziggs y Ekko).** Si te matan varios enemigos, cada uno con un tipo de daño distinto, la vida te
   protege de todos a la vez; armadura o resistencia mágica solo de uno.
-- **Objetos sin daño** solo cuando su efecto no lo da ningún objeto con daño: Randuin (críticos y ralentización)
+- *[Decisión (sin datos)]* **Objetos sin daño** solo cuando su efecto no lo da ningún objeto con daño: Randuin (críticos y ralentización)
   y Rukerno (mago fedeado). Contra asesinos de letalidad, Randuin rinde poco.
-- **Contra asesinos que te atrapan solo**, Ángel Guardián solo alarga tu muerte: mejor evitar la atrapada
+- *[Sin conteo]* **Contra asesinos que te atrapan solo**, Ángel Guardián solo alarga tu muerte: mejor evitar la atrapada
   (visión, Filo de la Noche) o aguantar el combo (vida).
-- **Si un mismo enemigo te mata 2 o 3 veces,** el siguiente objeto es contra él y en las peleas te colocas lejos de él.
+- *[Decisión (sin datos)]* **Si un mismo enemigo te mata 2 o 3 veces,** el siguiente objeto es contra él y en las peleas te colocas lejos de él.
 - **Compro tarde el defensivo, o no lo compro (`objetos defensivo`, 100 partidas, 05/11).** Cuando un enemigo fue quien más daño hizo en 2 de mis muertes, en cerca de la mitad de las partidas nunca compré un defensivo completo útil contra él: 26 de 44 antes del 16.20 y 18 de 38 desde entonces. Cuando lo compré, tardé una mediana de 7.0 min (14 partidas) y 11.6 min (16 partidas) desde esa 2ª muerte. Algunos "nunca" pueden ser partidas que terminaron pronto.
-- **Regla nueva (hipótesis):** tras la 2ª muerte contra el mismo enemigo, en la siguiente vuelta a base compro un componente defensivo contra él, aunque no me alcance para el objeto completo. Punto de partida para probarla, primera compra útil aunque sea un
+- *[Sin conteo]* **Componente defensivo:** tras la 2ª muerte contra el mismo enemigo, en la siguiente vuelta a base compro un componente defensivo contra él, aunque no me alcance para el objeto completo. Punto de partida para probarla, primera compra útil aunque sea un
   componente: mediana de 5.4 min (15 de 44 partidas) antes del 16.20 y 8.3 min (21 de 38) desde entonces; sin ni un
   componente, 25 y 13 partidas. De esas compras desde el 16.20, 13 de 21 eran parte del defensivo que terminé, 3 fueron el
   objeto entero y 5 quedaron sin terminar. Antes del 16.20 no son comparables: 11 de
   15 acababan en botas (desde el 16.20, 1 de 21).
-  El componente tiene que ser contra el tipo de daño que te mata, y contra daño verdadero solo sirve la vida (Cristal de
+  *[Hipótesis (1: a favor, la partida de origen)]* El componente tiene que ser contra el tipo de daño que te mata, y contra daño verdadero solo sirve la vida (Cristal de
   Rubí, Cinturón de Gigante), no la armadura ni la RM. Ejemplo: 03/11, el Sello de Acero contra Sett, que hizo 57% de
   daño verdadero en mis muertes. Al comprarlo, Sett llevaba 89% físico; el daño verdadero llegó después: el Sello fue
   razonable con lo que se sabía en ese momento. Contra campeones que se sabe desde la selección que hacen daño
   verdadero (como Sett), conviene sumar vida.
-  **Cómo se mete en la build:** Matakrakens, luego el componente defensivo (solo si el mismo enemigo ya hizo más daño en 2 de mis muertes),
+  *[Sin conteo]* **Cómo se mete en la build:** Matakrakens, luego el componente defensivo (solo si el mismo enemigo ya hizo más daño en 2 de mis muertes),
   luego Rey Arruinado, y al final termino el defensivo de ese componente. El componente tiene que formar parte del objeto
   que voy a terminar. En jungla, una capa de RM temprana solo cuando un enemigo AP concreto me gana directamente (jungla
   AP que invade o mid que rota), no porque su equipo tenga mucho AP.
 - **El último golpe engaña (1 partida, 03/11; `objetos defensivo`).** Sett me dio el último golpe en 6 de 8 muertes, pero fue quien más daño hizo solo en 4: en dos de las otras puso 64 y 342. Ir por Fauces no fue error: Syndra fue quien más daño hizo en mis 2 muertes anteriores, con más de 1000 mágico cada una.
-- **Daño verdadero (1 partida, 03/11).** Sett hizo 57% de daño verdadero en mis muertes (`settw`): contra eso, la armadura no sirve; solo vida y colocación.
-- **Vuelve a preguntar "¿quién me mata?" en cada vuelta a base.** Si un enemigo se dispara (Katarina con
+- *[Hipótesis (1: a favor, la partida de origen)]* **Daño verdadero (1 partida, 03/11).** Sett hizo 57% de daño verdadero en mis muertes (`settw`): contra eso, la armadura no sirve; solo vida y colocación.
+- *[Decisión (sin datos)]* **Vuelve a preguntar "¿quién me mata?" en cada vuelta a base.** Si un enemigo se dispara (Katarina con
   cargas de Mejai, Viego con sus bajas), tu siguiente defensivo responde a esa persona. Rukerno Kaénico no es
   Salvavidas: se combina con Sterak (Fauces no).
-- **Recordatorio Mortal en lugar de Lord Dominik** contra quien se cura mucho (Briar, Mundo, Maestro Yi, Sylas, Zac, Kayn en forma Rhaast).
-- **Filo del Infinito:** su salto llega con el crítico acumulado (25% + 25% con Dominik). Si vas adelante,
-  cómpralo en 3º o 4º; si vas parejo o atrás, defensivo en 3º. Contra AP, Cordura en 3º te da las dos cosas.
+- *[Decisión (sin datos)]* **Recordatorio Mortal en lugar de Lord Dominik** contra quien se cura mucho (Briar, Mundo, Maestro Yi, Sylas, Zac, Kayn en forma Rhaast).
+- *[Decisión (sin datos)]* **Filo del Infinito:** su salto llega con el crítico acumulado (25% + 25% con Dominik). Si vas adelante,
+  cómpralo en 3º o 4º; si vas parejo o atrás, defensivo en 3º. Contra AP, Cordura en 3º te da las dos cosas *[Sin conteo en su caso después del arreglo del 16.22]*.
 - Con Matakrakens, Rey Arruinado, Cordura, Leyenda y botas de velocidad sigues bajo el límite de 3.0
   (≈2.5 con tu Q y 10 marcas).
 
 ---
 
 ### Hechizos de invocador
-- **Contra asesinos (Zed, Talon, Fizz, Katarina, Naafiri): Destello** (hipótesis, 1 partida): con Fantasma contra
+- *[Hipótesis (1: a favor, la partida de origen)]* **Contra asesinos (Zed, Talon, Fizz, Katarina, Naafiri): Destello** (1 partida): con Fantasma contra
   Talon y Fizz moriste 2 veces antes del minuto 5.
-- **Fantasma: en prueba** contra peleadores cuerpo a cuerpo que te persiguen (Udyr, Darius, Briar, Illaoi).
-  3 partidas, 2 victorias; la única en su caso ideal (vs Wukong, Illaoi, Yone) fue derrota. Faltan más partidas.
+- *[En prueba (3 de 5)]* **Fantasma** contra peleadores cuerpo a cuerpo que te persiguen (Udyr, Darius, Briar, Illaoi).
+  3 partidas, 2 victorias; la única en su caso ideal (vs Wukong, Illaoi, Yone) fue derrota. Faltan 2 para la meta de 5.
 - La columna `hechizos` del registro se llena sola; `partidas resumen` compara las combinaciones.
 
 ---
@@ -259,7 +285,7 @@ se deciden muy temprano", con 50% contra 9% de participación) salía de 17 part
   y pocas bajas) y **peleaste y no convertiste** (Briar del 23/10: 2,207 de daño y 1 de 10 bajas).
 
 ### Plan para los primeros 5 minutos
-Es un plan de juego, no sale de los datos: participar temprano no separó tus victorias de tus derrotas.
+Es un plan de juego *[Decisión (sin datos)]*, no sale de los datos: participar temprano no separó tus victorias de tus derrotas.
 1. Antes de empezar, elige el carril al que llegarás a los ~3:15: aliado con control y rival que va a empujar.
 2. Termina tu primera vuelta cerca de ese carril, no del otro lado del mapa.
 3. Si empieza una pelea entre el minuto 2 y el 4 cerca de tu camino (sobre todo bot), ve.
@@ -267,23 +293,25 @@ Es un plan de juego, no sale de los datos: participar temprano no separó tus vi
 5. Invadir y farmear lejos, después del minuto 5.
 
 ### Según el jungla enemigo (hipótesis)
-- **Jungla que escala con farmeo** (Cho'Gath, Karthus, Shyvana, Maestro Yi): róbale campamentos cuando muera o
+- *[Hipótesis (1: a favor, la partida de origen)]* **Jungla que escala con farmeo** (Cho'Gath, Karthus, Shyvana, Maestro Yi): róbale campamentos cuando muera o
   esté lejos. Retrasa sus objetos (y las cargas de Cho'Gath) y ahí salen tus marcas de monstruos.
   vs Cho'Gath (27/10): robándole la jungla nunca fue un problema (victoria).
-- **Jungla de presión temprana** (Lee Sin, Rengar, Briar, Wukong, Viego, Graves: 8 de 15 muertes de tu equipo antes del min 15 el 27/10): síguelo y contraemboscalo; robarle
+- *[Hipótesis (1: a favor, la partida de origen)]* **Jungla de presión temprana** (Lee Sin, Rengar, Briar, Wukong, Viego, Graves: 8 de 15 muertes de tu equipo antes del min 15 el 27/10): síguelo y contraemboscalo; robarle
   no lo frena.
-- **Partidas de Dominación** (nadie te alcanza): farmear tranquilo y escalar también funciona. En 11 de tus 35
-  victorias con Dominación no participaste en ninguna baja antes del minuto 5.
+- *[Sin diferencia (57 partidas: 11 de 15 contra 24 de 42; casi todas de marzo)]* **Partidas de Dominación** (nadie te alcanza): farmear tranquilo y escalar también funciona. En 11 de tus 35
+  victorias con Dominación no participaste en ninguna baja antes del minuto 5. Con las derrotas: sin participar en
+  bajas antes del minuto 5 ganaste 11 de 15, y participando, 24 de 42; con tan pocas partidas no se ha medido una
+  diferencia. Casi todas estas partidas son de marzo (otra época).
 
 ### Hábitos
-- **Después de cada campamento, mira el minimapa:** ¿dónde está su jungla? Si no lo sabes, centinela en su entrada.
+- *[Decisión (sin datos)]* **Después de cada campamento, mira el minimapa:** ¿dónde está su jungla? Si no lo sabes, centinela en su entrada.
   Si está cerca de un carril tuyo, contraemboscada; si está lejos, roba sus campamentos del otro lado.
-- **Marcador de bajas:** 2 o más bajas antes del minuto 5 = partida de peleas; farmea hacia ellas.
-- **Emboscadas:** avisa con ping antes de llegar. Si un carril falla dos veces, cambia de carril.
-- **Si ganas el duelo de jungla**, convierte la ventaja en objetivos (dragón, heraldo, torre), no en más farmeo.
-- **Invasión a nivel 1 (mid + jungla):** no pelees el 2 contra 1; empieza por el otro lado o toma su jungla.
-- **Mismo lado de inicio:** eres la contraemboscada natural; pelea el cangrejo solo con ventaja.
-- **Compañero que sabotea** (p. ej. un mid que te roba la jungla): silencia, juega con los carriles que siguen
+- *[Decisión (sin datos)]* **Marcador de bajas:** 2 o más bajas antes del minuto 5 = partida de peleas; farmea hacia ellas.
+- *[Decisión (sin datos)]* **Emboscadas:** avisa con ping antes de llegar. Si un carril falla dos veces, cambia de carril.
+- *[Decisión (sin datos)]* **Si ganas el duelo de jungla**, convierte la ventaja en objetivos (dragón, heraldo, torre), no en más farmeo.
+- *[Decisión (sin datos)]* **Invasión a nivel 1 (mid + jungla):** no pelees el 2 contra 1; empieza por el otro lado o toma su jungla.
+- *[Decisión (sin datos)]* **Mismo lado de inicio:** eres la contraemboscada natural; pelea el cangrejo solo con ventaja.
+- *[Decisión (sin datos)]* **Compañero que sabotea** (p. ej. un mid que te roba la jungla): silencia, juega con los carriles que siguen
   jugando, reporta al final y marca la partida con `--excluir`.
 
 ---
@@ -317,13 +345,16 @@ Son grupos de 9 a 33 partidas: una tendencia. Yendo atrás, con el primer Barón
   tu equipo llegó a 4 dragones en 1 sola partida y el enemigo en 18 (ganaste 1). No hay datos para decir que pelear
   el 4º con todo cuando vas atrás cambie el resultado.
 - **El primer dragón casi no se asocia con el resultado:** el enemigo se lo lleva en 60 de 95 partidas y aun así
-  ganas la mitad. No arriesgues una pelea por él.
+  ganas la mitad *[Asociación (95 partidas)]*. No arriesgues una pelea por él *[Decisión (sin datos)]*: ninguna cifra
+  mide qué pasa cuando peleas por él.
 - Larvas y heraldo casi no cambian nada. Torres y placas son más consecuencia que causa.
 - Dónde se tuerce la partida está en la sección 6.
 
-**Plan para el Barón (tú tienes el Castigo):**
+**Plan para el Barón (tú tienes el Castigo):** *[Decisión (sin datos)]*
 1. Visión y lente en el río del Barón hacia el minuto 19-21.
-2. No mueras justo antes: una muerte de la jungla ahí le regala el Barón al enemigo.
+2. No mueras en los 90 s previos *[Decisión (sin datos)]*: nada de arbustos sin visión, farmear solo del otro lado ni
+   perseguir bajas. Si mueres ahí, el enemigo suele llevarse el objetivo (cifra de dragones y Barón juntos)
+   *[Asociación (513 objetivos en 95 partidas)]*.
 3. Si vas adelante, tómalo en cuanto aparezca, con visión y tu equipo cerca.
 4. Si ellos lo intentan: dentro de tu definitiva el Barón no baja del 10% (y al terminar se cura), así que puedes
    negárselo y robarlo con Castigo cuando termine. Calcula el momento.
@@ -363,12 +394,12 @@ Sigue siendo una asociación: también puedes morir ahí porque el enemigo ya es
   y ±20 s) y 21 aisladas, de ellas solo 8 con un único atacante (en victorias: 14 en pelea y 5 aisladas, de 19).
   Es una aproximación mía, calculada aparte; `jungla` todavía no lo distingue. La mayoría son peleas en tu lado del
   mapa.
-- **Regla:** en el minuto y medio antes de un dragón o Barón, tu vida vale ese objetivo: si mueres ahí, el enemigo
-  se lo lleva el 68% de las veces, contra el 46% si sigues vivo. Nada de arbustos sin visión, farmear solo del otro
-  lado o perseguir bajas.
-- **Cuando vas atrás**, farmea del lado de tus carriles y torres, con centinela en la entrada de tu jungla. Si no
+- **En el minuto y medio antes de un dragón o Barón, no mueras** *[Decisión (sin datos)]*: nada de arbustos sin
+  visión, farmear solo del otro lado ni perseguir bajas. Si mueres ahí, el enemigo se lo lleva el 68% de las veces,
+  contra el 46% si sigues vivo *[Asociación (513 objetivos en 95 partidas)]*.
+- *[En prueba (0 de 10: es la prueba del minuto 10; antes, Sin diferencia (42 derrotas: 0.56 contra 0.60))]* **Cuando vas atrás**, farmea del lado de tus carriles y torres, con centinela en la entrada de tu jungla. Si no
   ves a su jungla y a su mid, no entres a los campamentos lejanos.
-- Pon 1-2 centinelas antes de cada objetivo (hoy pones medio).
+- *[Decisión (sin datos)]* Pon 1-2 centinelas antes de cada objetivo (hoy pones medio).
 
 ---
 
@@ -420,7 +451,7 @@ derrotas) o adelante (en victorias) por más de 1,000 de oro en todos los cortes
 15, pero 19 no quedaron de un lado antes del minuto 20: 13 quedaron atrás después del 20 y 6 nunca (parejas o con
 vuelcos). Las 3 restantes, del 15 al 20.
 
-**Regla (hipótesis): si al minuto 10 tu equipo va atrás, no farmees solo en tu jungla.** Farmea pegado a un carril
+*[En prueba (0 de 10, desde la primera partida después del 01/12; antes, Sin diferencia (42 derrotas: 0.56 contra 0.60))]* **Si al minuto 10 tu equipo va atrás, no farmees solo en tu jungla.** Farmea pegado a un carril
 con prioridad o júntate con tu equipo antes de cada objetivo. Mejor perder un campamento que perder una muerte.
 Antes de cada campamento, minimapa: si faltan 2 o más enemigos y tus carriles cercanos están empujados hacia tu
 torre, ese lado no es seguro.
@@ -435,26 +466,27 @@ derrotas). Tampoco se sabe si mueres en tu jungla porque vas atrás o si vas atr
 
 Reglas para llevar tú la partida, con las cifras de las secciones 4 a 6.
 
-- **Elige antes del minuto 3 a qué carril vas a ayudar:** el que tiene control o el que puede cargar. Si no te
+- *[Decisión (sin datos)]* **Elige antes del minuto 3 a qué carril vas a ayudar:** el que tiene control o el que puede cargar. Si no te
   sigue dos veces, cambia de carril. Es un hábito, no una cifra: antes del minuto 5 participas igual en victorias y
   derrotas (44% y 45% de las bajas de tu equipo).
-- **Una baja sin objetivo es media baja:** después de cada baja, toma algo (placas, cangrejo, dragón, su jungla).
+- *[Decisión (sin datos)]* **Una baja sin objetivo es media baja:** después de cada baja, toma algo (placas, cangrejo, dragón, su jungla).
   Con el primer Barón ganas el 82% de tus partidas, pero yendo adelante en oro al minuto 20 también (82%): el Barón
   suele cerrar lo que ya ibas ganando.
-- **Minuto 10 a 20: estar con el equipo** (hipótesis sin respaldo en los datos: participas igual en victorias y
+- *[Sin diferencia (91 partidas: 49% contra 47%)]* **Minuto 10 a 20: estar con el equipo** (sin respaldo en los datos: participas igual en victorias y
   derrotas, 49% y 47% de las bajas de tu equipo del 15 al 20). Si vas adelante, invade con visión y asfixia su
   jungla; si vas atrás, júntate con tu carril más fuerte. Del 15 al 20 hay mucho oro en juego (+2,301 en victorias,
   −1,692 en derrotas) y en las derrotas mueres más en tu jungla (17 muertes en 42 derrotas contra 5 en 49
   victorias), la mayoría en peleas.
-- **Si avisaste y el carril no escuchó, no vayas a morir con él:** cambia esa baja por un objetivo del otro lado
+- *[Decisión (sin datos)]* **Si avisaste y el carril no escuchó, no vayas a morir con él:** cambia esa baja por un objetivo del otro lado
   del mapa. Mueres 7.7 veces por partida en tus derrotas y 4.6 en tus victorias.
-- **Objetivos: avisa con un minuto de anticipación** ("drake 1 min"), pon visión y llega primero. El 1º dragón no
-  vale una pelea arriesgada (el enemigo se lo lleva en 60 de 95 partidas y aun así ganas el 50%). El 4º dragón y el
+- *[Decisión (sin datos)]* **Objetivos: avisa con un minuto de anticipación** ("drake 1 min"), pon visión y llega primero. El 1º dragón: el
+  enemigo se lo lleva en 60 de 95 partidas y aun así ganas el 50% *[Asociación (95 partidas)]*; no arriesgues una
+  pelea por él *[Decisión (sin datos)]*. El 4º dragón y el
   Barón van con el resultado (83% y 82% cuando son tuyos), pero sobre todo porque llegan en partidas que ya ibas
   ganando. Hoy pones medio
   centinela antes de cada objetivo, y si mueres en los 90 s previos el enemigo se lleva el objetivo el 68% de las
-  veces (46% si sigues vivo).
-- **Tu R decide peleas por objetivos:** dentro nadie baja del 10%, ni tu equipo ni el Barón.
+  veces (46% si sigues vivo) *[Asociación (513 objetivos en 95 partidas)]*: no mueras ahí *[Decisión (sin datos)]*.
+- *[Decisión (sin datos)]* **Tu R decide peleas por objetivos:** dentro nadie baja del 10%, ni tu equipo ni el Barón.
 
 ---
 
@@ -462,21 +494,22 @@ Reglas para llevar tú la partida, con las cifras de las secciones 4 a 6.
 
 Solo pruebas de juego. Las funciones por programar están en la [hoja de ruta](hoja_de_ruta.md).
 
-- **Pausado mientras dura la prueba de Brujería:** probar Dominación con Impacto Súbito + Cazador de Tesoros y Corte
+- *[En prueba (sin conteo de ~5; pausada)]* **Pausado mientras dura la prueba de Brujería:** probar Dominación con Impacto Súbito + Cazador de Tesoros y Corte
   en partidas donde nadie te alcanza (~5 partidas). Se retoma al terminar la de Brujería, para comparar las dos en el
   mismo tipo de partida.
-- Probar la regla del minuto 10: en ~10 partidas, revisar en `momentos` si bajaron tus muertes en tu jungla del
+- *[En prueba (0 de 10, desde la primera partida después del 01/12; antes, Sin diferencia (42 derrotas: 0.56 contra 0.60))]* Probar la hipótesis del minuto 10: empieza en la primera partida después de la del 01/12; en 10
+  partidas, revisar en `momentos` si bajaron tus muertes en tu jungla del
   minuto 10 al 30 en las derrotas.
-- Probar las hipótesis de objetos: Sterak, Danza de la Muerte, Rukerno, Al Filo de la Cordura después del arreglo del
-  16.22 (1 partida: 25/11 vs Briar, sin muertes después).
-- Probar Brujería (Concentración Absoluta + Caminata Sobre Agua) en 8 a 10 partidas seguidas donde nadie te alcanza
+- *[En prueba (meta sin fijar)]* Probar las hipótesis de objetos: Sterak, Danza de la Muerte, Rukerno, Al Filo de la Cordura después del arreglo del
+  16.22 (0 partidas en su caso: la única, 25/11 vs Briar, fue contra un equipo AD).
+- *[En prueba (1 de 8 a 10)]* Probar Brujería (Concentración Absoluta + Caminata Sobre Agua) en 8 a 10 partidas seguidas donde nadie te alcanza
   sin fallar, en lugar de Dominación. Resto de runas: Estrategia Ofensiva, Triunfo, Leyenda: Celeridad, Corte, y vida
   escalable de fragmento. Contra equipos que te pegan de lejos (poke), Dominación, porque Concentración Absoluta se
   apaga por debajo del 70% de vida. Comparar contra Dominación de octubre (6 de 11) con `partidas resumen`, y revisar
   en `momentos` y `jungla` que no suban las muertes en tu jungla ni las muertes caras.
-- Después de terminar la prueba de Brujería, probar en Dominación: **Golpe Bajo** en lugar de Impacto Súbito cuando
+- *[Sin conteo]* Después de terminar la prueba de Brujería, probar en Dominación: **Golpe Bajo** en lugar de Impacto Súbito cuando
   **tu** equipo tiene mucho control (varios entre Leona, Nautilus, Malphite, Amumu, Sejuani...). Golpe Bajo se activa
   con el control de cualquiera, también con la ralentización de tu E; Impacto Súbito solo con tu Q. Comparar su daño
   por partida con la media de Impacto Súbito (1,089).
-- Después de terminar la prueba de Brujería, probar en Dominación: **Cazador Definitivo** en lugar de Cazador de
+- *[Sin conteo]* Después de terminar la prueba de Brujería, probar en Dominación: **Cazador Definitivo** en lugar de Cazador de
   Tesoros (hasta 31 de aceleración en la R con 5 acumulaciones).
