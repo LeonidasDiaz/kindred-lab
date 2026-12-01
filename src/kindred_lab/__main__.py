@@ -18,6 +18,7 @@
   python -m kindred_lab objetivos [--minuto 20]     (extra: dragones, Barón, torres... por partida)
   python -m kindred_lab jungla [--ultima]           (extra: visión, muertes caras y dónde mueres)
   python -m kindred_lab momentos                    (extra: en qué tramo de 5 min se tuerce la partida)
+  python -m kindred_lab respaldo comprobar --repo dueño/nombre   (usa git y gh: ¿el remoto es privado?)
 """
 import argparse
 import json
@@ -572,6 +573,14 @@ def cmd_objetos_defensivo(a) -> int:
     return 0
 
 
+def cmd_respaldo_comprobar(a) -> int:
+    """Código 0 solo si se puede hacer push: el remoto sube solo a --repo y GitHub dice que es PRIVATE."""
+    from . import respaldo
+    ok, razon = respaldo.comprobar(a.remoto, a.repo)
+    print(razon)
+    return 0 if ok else 1
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="kindred_lab")
     sub = p.add_subparsers(dest="grupo", required=True)
@@ -673,6 +682,13 @@ def main(argv=None) -> int:
     s.add_argument("--todas", action="store_true", help="Incluye las partidas marcadas con 'excluir'")
     s.add_argument("--riot-id"); s.add_argument("--region", default=config.RIOT_REGION)
     s.set_defaults(fn=cmd_objetos_defensivo)
+
+    r = sub.add_parser("respaldo", help="Respaldo: comprobar que el remoto es privado antes de un push (usa git y gh)") \
+        .add_subparsers(dest="cmd", required=True)
+    s = r.add_parser("comprobar", help="Código 0 solo si el remoto sube solo a --repo y GitHub dice que es PRIVATE")
+    s.add_argument("--repo", required=True, help="dueño/nombre del repositorio privado de GitHub")
+    s.add_argument("--remoto", default="origin")
+    s.set_defaults(fn=cmd_respaldo_comprobar)
 
     s = sub.add_parser("jungla", help="Extra: visión, centinelas antes de objetivos, muertes caras y dónde mueres")
     s.add_argument("--ultima", action="store_true",

@@ -23,6 +23,7 @@ kindred-lab/
 │   ├── objetivos.py   extra: dragones, Barón, torres y placas por partida
 │   ├── jungla.py      extra: visión, muertes caras y dónde mueres
 │   ├── momentos.py    extra: en qué tramo de 5 minutos se tuerce la partida
+│   ├── respaldo.py    antes de un push: ¿el remoto es privado? (usa git y gh; los análisis no)
 │   ├── defensivo.py   extra: auditoría de tus defensivos
 │   └── __main__.py    línea de comandos
 ├── data/
@@ -67,6 +68,15 @@ python -m pip install -e .        # opcional; sin esto: $env:PYTHONPATH="src"  (
 
 Sin instalar, antepón `PYTHONPATH=src` (Linux/Mac), `set PYTHONPATH=src` (cmd) o
 `$env:PYTHONPATH="src"` (PowerShell) a los comandos.
+
+Los análisis solo usan la librería estándar de Python y no usan red. La única excepción es
+`respaldo comprobar --repo dueño/nombre`: usa `git` y la [CLI de GitHub](https://cli.github.com/) (`gh`, con sesión
+iniciada) para comprobar que todas las URL de push de `origin` son ese repositorio y que GitHub lo marca como
+privado. Solo da código 0 si la respuesta es exactamente `PRIVATE`; si no puede comprobarlo (`gh` sin instalar, sin
+sesión, sin red, otro repositorio, otra respuesta), dice por qué y da código 1. También da código 1 si una URL de
+push lleva credenciales incrustadas (cualquier `@` salvo el usuario `git` de ssh, o algo tras `?` o `#`): dice cómo
+quitarlas con `git remote set-url` y solo muestra la URL rearmada (servidor, dueño y repositorio), ningún pedazo de
+la original. `gh` solo hace falta para eso.
 
 ## Runas (Data Dragon)
 
