@@ -164,9 +164,12 @@ def cmd_calibrar(a) -> int:
 def cmd_anotar(a) -> int:
     registro = partidas.leer_registro()
     excluir = True if a.excluir else (False if a.incluir else None)
-    f = partidas.anotar(registro, a.match_id, a.alcance, a.nota, excluir)
+    antes = {f["match_id"]: f["notas"] for f in registro}
+    f = partidas.anotar(registro, a.match_id, a.alcance, a.nota, excluir, reemplazar=a.reemplazar)
     partidas.escribir_registro(registro)
     print(f"{f['match_id']} ({f['fecha']}, {f['resultado']}, {f['kda']})")
+    if a.reemplazar and antes[f["match_id"]] != f["notas"]:
+        print(f"  notas anteriores (reemplazadas; quedan en el .bak): {antes[f['match_id']] or '(vacío)'}")
     print(f"  alcance_temprano: {f['alcance_temprano'] or '(vacío)'}")
     print(f"  notas: {f['notas'] or '(vacío)'}")
     print(f"  excluir: {f['excluir'] or 'no'}")
@@ -306,7 +309,7 @@ def _partidas_en_cache(a, solo_ultima: bool = False, match_id: str | None = None
     pu = None
     filas = [f for f in partidas.leer_registro() if f["match_id"] and f["resultado"] in ("victoria", "derrota")]
     if solo_ultima:
-        filas = [max(filas, key=lambda f: partidas._numero_partida(f["match_id"]))] if filas else []
+        filas = [partidas.mas_reciente(filas)] if filas else []      # la que empezó más tarde, no el id mayor
     if match_id:
         filas = [f for f in filas if f["match_id"] == match_id]
     for f in filas:
@@ -619,10 +622,12 @@ def main(argv=None) -> int:
     s.set_defaults(fn=cmd_calibrar)
 
     s = g.add_parser("anotar", help="Llena alcance_temprano y notas sin abrir el CSV")
-    s.add_argument("match_id", help="LA1_... o 'ultima' para la partida más reciente")
+    s.add_argument("match_id", help="LA1_... o 'ultima' para la que empezó más tarde (hora de inicio de la caché)")
     s.add_argument("--alcance", choices=["si", "no"], help="Lo que decidiste en la selección: ¿alguien me puede alcanzar sin fallar "
                         "en los primeros 5 minutos? (no lo que pasó)")
     s.add_argument("--nota", help="Texto que se añade a notas")
+    s.add_argument("--reemplazar", action="store_true",
+                   help="Con --nota, reemplaza las notas en vez de agregar (--nota \"\" las deja vacías)")
     x = s.add_mutually_exclusive_group()
     x.add_argument("--excluir", action="store_true", help="El resumen ignora esta partida")
     x.add_argument("--incluir", action="store_true", help="Quita la marca de excluir")

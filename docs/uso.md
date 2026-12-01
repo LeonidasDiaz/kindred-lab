@@ -184,9 +184,11 @@ de Community Dragon en `data/raw/cdragon/` (lo baja `importar` la primera vez); 
 python -m kindred_lab partidas anotar ultima --alcance no --nota "Ivern mid robó la jungla" --excluir
 python -m kindred_lab partidas anotar LA1_1234567890 --alcance si
 python -m kindred_lab partidas anotar ultima --incluir      # quita la marca de excluir
+python -m kindred_lab partidas anotar LA1_1234567890 --nota "una sola lección" --reemplazar   # sustituye las notas
 ```
 
-`ultima` es la partida más reciente del registro. `--excluir` pone `si` en la columna `excluir` y el
+`ultima` es la partida que empezó más tarde, según la hora de inicio de su caché: los `match_id` de Riot no siempre
+van en orden de tiempo, así que no vale el id mayor ni el orden del CSV. `--excluir` pone `si` en la columna `excluir` y el
 resumen ignora esa partida (para partidas donde un compañero sabotea, abandonos, etc.). Después de anotar,
 **no vacíes el CSV para reimportar**: perderías las anotaciones. `importar` ya agrega solo las partidas nuevas.
 
@@ -249,7 +251,8 @@ los 90 s previos a cada dragón o Barón**, tus muertes, **muertes caras** (en l
 del enemigo) y **dónde moriste** (tu jungla, jungla enemiga, río, carril; zonas aproximadas). Al final, la
 comparación entre victorias y derrotas.
 
-Con `--ultima`, en vez de la tabla, la partida más reciente del registro (aunque esté marcada con `excluir`):
+Con `--ultima`, en vez de la tabla, la partida que empezó más tarde (por hora de inicio, como `anotar ultima`;
+aunque esté marcada con `excluir`):
 cada una de tus muertes en orden, con minuto, zona, campeón que te mató (`(sin campeón)` si fue torre, súbditos o
 monstruo) y si fue cara (y con qué objetivo enemigo).
 
@@ -343,11 +346,13 @@ con `publicar.ps1`; nunca la agregues como remoto de este repositorio:
    .\rutina.ps1
    ```
 
-   Importa (hasta la primera partida ya registrada), te pregunta si en la selección decidiste que alguien te alcanzaba (si/no) y la lección
-   de la partida (opcional), los guarda con `partidas anotar ultima`, muestra `partidas resumen`, luego `jungla --ultima` (tus
+   Importa (hasta la primera partida ya registrada) y, por cada partida que acaba de entrar, te muestra su fecha,
+   resultado, KDA y enemigos, te pregunta si en la selección decidiste que alguien te alcanzaba (si/no) y la lección
+   de la partida (opcional), y los guarda con `partidas anotar <match_id>`. Si entraron varias, van de la que
+   empezó antes a la que empezó después (hora de inicio de la caché; los `match_id` no siempre van en orden). Después
+   muestra `partidas resumen`, luego `jungla --ultima` (tus
    muertes de la partida que acabas de jugar) y `objetos defensivo --ultima` (tus defensivos en ella). Si la importación falla
-   (p. ej. clave caducada) se detiene; si no entró ninguna partida nueva, no anota nada (`ultima` sería la anterior);
-   si entraron varias, anota solo la más reciente y te avisa. Al final, si `registro/partidas.csv` cambió, hace
+   (p. ej. clave caducada) se detiene; si no entró ninguna partida nueva, no anota nada. Al final, si `registro/partidas.csv` cambió, hace
    commit solo de ese archivo con el mensaje `Partida <match_id>: <resultado>` (una por cada partida nueva; si solo
    cambiaron anotaciones, `Registro: anotaciones`). Si git falla, avisa y no se detiene. Si Windows no deja correr scripts:
    `powershell -ExecutionPolicy Bypass -File .\rutina.ps1`.

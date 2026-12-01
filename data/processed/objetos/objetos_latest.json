@@ -1,5 +1,5 @@
 {
-  "version": "16.22.1",
+  "version": "16.23.1",
   "idioma": "es_MX",
   "objetos": {
     "1001": {
@@ -11235,15 +11235,24 @@
       "parche_verificado": "16.15.1",
       "revisar": false,
       "valores_juego": {
-        "valor.PercentCurrentHPMelee": 9,
-        "valor.PercentCurrentHPRanged": 7,
+        "valor.PercentCurrentHPMelee": 8,
+        "valor.PercentCurrentHPRanged": 6,
         "valor.LethalityBonusModMelee": 15,
         "valor.LethalityBonusModRanged": 12,
         "valor.LethalityBonusDuration": 4,
         "valor.LethalityAmount": 10,
         "valor.NonChampCap": 200
       },
-      "valores_cambiados": {}
+      "valores_cambiados": {
+        "valor.PercentCurrentHPMelee": {
+          "antes": 9,
+          "ahora": 8
+        },
+        "valor.PercentCurrentHPRanged": {
+          "antes": 7,
+          "ahora": 6
+        }
+      }
     },
     "6701": {
       "metadata": {

@@ -169,6 +169,40 @@ class TestCDragon(unittest.TestCase):
         with self.assertRaises(KeyError):
             partidas.anotar(filas, "LA1_999")
 
+    def test_ultima_es_la_que_empezo_mas_tarde_no_el_id_mayor(self):
+        f = partidas.fila_desde_partida(self.partida, "yo", self.datos, self.valores, self.timeline)
+        kayn = dict(f, match_id="LA1_200", fecha="2026-11-23")
+        yi = dict(f, match_id="LA1_100", fecha="2026-11-23")            # id menor, pero se jugó después
+        ayer = dict(f, match_id="LA1_999", fecha="2026-11-22")          # id mayor, de otro día
+        horas = {"LA1_200": 1_000, "LA1_100": 2_000, "LA1_999": 9_999}
+        filas = [ayer, kayn, yi]
+        self.assertIs(partidas.mas_reciente(filas, horas.get), yi)
+        self.assertIs(partidas.anotar(filas, "ultima", alcance="si", hora=horas.get), yi)
+        self.assertEqual(kayn["alcance_temprano"], "")
+        sin_cache = {"LA1_200": 1_000}.get                                # sin caché cuenta como el inicio del día
+        self.assertIs(partidas.mas_reciente(filas, sin_cache), kayn)
+
+    def test_anotar_reemplaza_la_nota(self):
+        f = dict(partidas.fila_desde_partida(self.partida, "yo", self.datos, self.valores, self.timeline),
+                 notas="Excavador al instante; Excavador al instante (a propósito)", alcance_temprano="si")
+        partidas.anotar([f], "LA1_1", nota="  Excavador al instante (a propósito)  ", reemplazar=True)
+        self.assertEqual((f["notas"], f["alcance_temprano"]), ("Excavador al instante (a propósito)", "si"))
+        partidas.anotar([f], "LA1_1", nota="otra")                              # sin reemplazar, agrega
+        self.assertEqual(f["notas"], "Excavador al instante (a propósito); otra")
+        partidas.anotar([f], "LA1_1", nota="", reemplazar=True)                 # nota vacía: borra
+        self.assertEqual(f["notas"], "")
+        with self.assertRaisesRegex(ValueError, "--nota"):
+            partidas.anotar([f], "LA1_1", reemplazar=True)
+
+    def test_hora_inicio_desde_la_cache(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "LA1_5.json").write_text(json.dumps({"info": {"gameStartTimestamp": 123, "gameCreation": 100}}),
+                                                encoding="utf-8")
+            (Path(d) / "LA1_6.json").write_text(json.dumps({"info": {"gameCreation": 50}}), encoding="utf-8")
+            self.assertEqual(partidas.hora_inicio("LA1_5", Path(d)), 123)
+            self.assertEqual(partidas.hora_inicio("LA1_6", Path(d)), 50)
+            self.assertIsNone(partidas.hora_inicio("LA1_7", Path(d)))
+
     def test_resumen_por_minuto(self):
         f = partidas.fila_desde_partida(self.partida, "yo", self.datos, None, self.timeline, self.estad)
         larga = dict(f, duracion_min="40.0", valor_fila_3="4000")   # 100/min

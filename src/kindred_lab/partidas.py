@@ -358,14 +358,35 @@ def _numero_partida(match_id: str) -> int:
     return int(n) if n.isdigit() else -1
 
 
+def hora_inicio(match_id: str, raw_dir: Path | None = None) -> int | None:
+    """Hora de inicio de la partida (ms desde 1970), leída de su caché en data/raw/riot/; None si no está."""
+    ruta = (raw_dir or config.RIOT_RAW) / f"{match_id}.json"
+    if not ruta.exists():
+        return None
+    info = json.loads(ruta.read_text(encoding="utf-8")).get("info", {})
+    return info.get("gameStartTimestamp") or info.get("gameCreation")
+
+
+def mas_reciente(filas: list[dict], hora=hora_inicio) -> dict:
+    """La partida que empezó más tarde, según la hora de inicio de la caché. Los match_id de Riot no siempre van en
+    orden de tiempo (una partida con id menor puede haberse jugado después), ni el orden del CSV. Solo compara las
+    partidas de la fecha más reciente; una sin caché cuenta como la primera de su día."""
+    ultima_fecha = max(f["fecha"] for f in filas)
+    candidatas = [f for f in filas if f["fecha"] == ultima_fecha]
+    return max(candidatas, key=lambda f: (hora(f["match_id"]) or 0, _numero_partida(f["match_id"])))
+
+
 def anotar(filas: list[dict], match_id: str, alcance: str | None = None, nota: str | None = None,
-           excluir: bool | None = None) -> dict:
-    """Modifica (en la lista) la fila de match_id ('ultima' = la partida más reciente) y la devuelve."""
+           excluir: bool | None = None, hora=hora_inicio, reemplazar: bool = False) -> dict:
+    """Modifica (en la lista) la fila de match_id ('ultima' = la que empezó más tarde) y la devuelve.
+    La nota se agrega a las que había; con reemplazar=True las sustituye (una nota vacía las borra)."""
+    if reemplazar and nota is None:
+        raise ValueError("Para reemplazar las notas hace falta --nota (--nota \"\" las deja vacías).")
     con_id = [f for f in filas if f["match_id"]]
     if not con_id:
         raise KeyError("El registro no tiene partidas importadas.")
     if match_id == "ultima":
-        fila = max(con_id, key=lambda f: _numero_partida(f["match_id"]))
+        fila = mas_reciente(con_id, hora)
     else:
         coinciden = [f for f in con_id if f["match_id"] == match_id]
         if not coinciden:
@@ -373,7 +394,9 @@ def anotar(filas: list[dict], match_id: str, alcance: str | None = None, nota: s
         fila = coinciden[0]
     if alcance is not None:
         fila["alcance_temprano"] = alcance
-    if nota and nota.strip():
+    if reemplazar:
+        fila["notas"] = nota.strip()
+    elif nota and nota.strip():
         fila["notas"] = "; ".join(_partes(fila["notas"]) + [nota.strip()])
     if excluir is not None:
         fila["excluir"] = "si" if excluir else ""

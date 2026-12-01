@@ -2,7 +2,8 @@
 
 Lo que hemos aprendido con tus partidas y con `kindred-lab`. Datos al 29/10/2026: 97 partidas de Solo/Dúo
 con Kindred (febrero a octubre de 2026; 93 sin remakes ni excluidas, 86 de más de 20 minutos), parche 16.21
-(los datos de objetos son del parche 16.22.1, confirma en la tienda). Las secciones con fecha anterior
+(los datos de objetos son del parche 16.23.1, confirma en la tienda). Los parches van en el formato de Data
+Dragon (16.22); las notas oficiales de Riot llaman al mismo parche 26.22. Las secciones con fecha anterior
 usan menos partidas: son **tendencias**, no reglas definitivas.
 
 Las secciones 4 a 7 se recalcularon con la revisión del 15/11, con el mismo corte del
@@ -27,11 +28,12 @@ python -m kindred_lab temprano --minuto 5
 python -m kindred_lab momentos          # cada ~10 partidas: en qué tramo se tuercen tus derrotas
 ```
 
-- Atajo: `.\rutina.ps1` hace las tres primeras (importa, te pregunta `alcance` y la lección de la partida, y muestra
+- Atajo: `.\rutina.ps1` hace las tres primeras (importa, te pregunta `alcance` y la lección de cada partida nueva, y muestra
   el resumen), después muestra tus muertes de esa partida (`jungla --ultima`: minuto, zona, quién te mató y si
   fue cara), luego tus defensivos (`objetos defensivo --ultima`) y al final hace commit de `registro/partidas.csv`. Si la importación falla o no hay partida nueva,
   no anota nada.
-- Primero `importar`, después `anotar`: si no, `ultima` apunta a la partida anterior.
+- Primero `importar`, después `anotar`: si no, `ultima` apunta a la partida anterior. `ultima` es la que empezó más
+  tarde; con dos partidas nuevas, mejor anota cada una por su `match_id` (la rutina ya lo hace).
 - `--alcance` es lo que **decidiste en la selección**, no lo que pasó (eso ya lo guarda `muertes_antes_min10`).
 - En la nota de la rutina, escribe una sola lección por partida, por ejemplo "Fauces bien, Syndra me mataba" o "llegué
   tarde al componente".
@@ -158,10 +160,10 @@ Lista completa y editable en [`reglas/kindred_objetos.json`](../reglas/kindred_o
 | Una habilidad que abre el combo: asesinos AD (Zed, Talon, Pantheon, Kha'Zix, Qiyana), atadura, marca | Filo de la Noche | hipótesis (1 partida a favor), junto con Fauces |
 | Supresión (Malzahar, Warwick, Urgot) o ceguera (Teemo) | Cimitarra Mercurial | probado en 2 partidas, más tu regla de siempre contra Malzahar y Teemo |
 | Mago AP muy fedeado | Rukerno Kaénico | hipótesis |
-| AP con control, solo si vas atrás y sin otra RM | Al Filo de la Cordura | dudoso (3 partidas: quita daño frente al Rey Arruinado; el 02/11 sobró RM y faltó armadura). Las 3 son anteriores al arreglo del parche 26.22 ("Wit's End: Fixed failing to maintain 4 stacks", notas oficiales): no miden el objeto arreglado |
-| Daño mezclado o mucho control | Guantelete de Sterak | hipótesis |
-| Equipo casi todo AD, o asesinos AD que te matan de golpe | Danza de la Muerte | hipótesis: hay que probarla |
-| 2+ asesinos AD con poco control | Placa Hexperimental | hipótesis (neutral en 1 partida) |
+| AP con control, solo si vas atrás y sin otra RM | Al Filo de la Cordura | dudoso (3 partidas: quita daño frente al Rey Arruinado; el 02/11 sobró RM y faltó armadura). Las 3 son anteriores al arreglo del parche 16.22 ("Wit's End: Fixed failing to maintain 4 stacks", notas oficiales): no miden el objeto arreglado. Después del arreglo, 1 partida (25/11 vs Briar): comprada al minuto 24, sin muertes después |
+| Daño mezclado o mucho control; asesinos AD de letalidad que te matan de un combo | Guantelete de Sterak | hipótesis |
+| Equipo casi todo AD | Danza de la Muerte | hipótesis: hay que probarla. A distancia solo guarda el 10% del daño |
+| 2+ asesinos AD con poco control | Placa Hexperimental | hipótesis (neutral en 1 partida). Rinde menos a distancia desde el 16.20 |
 | Peleas en grupo donde aprovechan tu reaparición | Ángel Guardián | hipótesis |
 
 **Reglas de decisión:**
@@ -173,11 +175,19 @@ Lista completa y editable en [`reglas/kindred_objetos.json`](../reglas/kindred_o
   - Críticos → **Randuin**. Su pasiva no hace nada contra habilidades.
   - Luchadores que se pegan (Darius, Mundo, Garen, Sett, Aatrox) → **Randuin**; segunda opción, **Danza de la Muerte**
     (por AD, armadura y curación con derribos).
-  - Asesinos AD con habilidades (Zed, Talon, Pantheon, Kha'Zix, Qiyana) → **Filo de la Noche** si una habilidad
-    abre el combo; **Danza de la Muerte** si te matan de golpe.
+  - Asesinos AD de letalidad (Zed, Talon, Pantheon, Kha'Zix, Qiyana) → **Filo de la Noche**; **Guantelete de
+    Sterak** si te matan de un combo (hipótesis). Danza de la Muerte no: a distancia solo guarda el 10% del daño.
   - Danza sigue en hipótesis: hay que probarla.
-- **Fauces o Cordura:** ¿te matan de un combo? → Fauces. ¿Te controlan y te bajan poco a poco? → Cordura.
+- **Fauces o Cordura:** ¿te mata un combo AP? → Fauces. ¿Te controlan y te bajan poco a poco? → Cordura.
   ¿Ya llevas Sterak? → Cordura (Fauces y Sterak son Salvavidas, no se combinan).
+- **Botas (hipótesis, solo en partidas de Valor):** si en la selección alguien te alcanza sin fallar, botas
+  defensivas en vez de Grebas del Berserker. **Punteras de Acero Revestidas** si te matan golpes físicos de ataques
+  básicos con poco control. **Botas de Mercurio** si el daño es mágico, o si te mata quedarte quieto bajo control
+  aunque el daño sea físico (1 partida: 25/11 contra Briar). La tenacidad no reduce levantamientos ni supresión.
+  Grebas del Berserker cuando nadie te alcanza.
+- **Varios enemigos con daño distinto → vida (hipótesis, 2 partidas: 23/11 contra Maestro Yi y Ezreal; 23/11
+  contra Illaoi, Ziggs y Ekko).** Si te matan varios enemigos, cada uno con un tipo de daño distinto, la vida te
+  protege de todos a la vez; armadura o resistencia mágica solo de uno.
 - **Objetos sin daño** solo cuando su efecto no lo da ningún objeto con daño: Randuin (críticos y ralentización)
   y Rukerno (mago fedeado). Contra asesinos de letalidad, Randuin rinde poco.
 - **Contra asesinos que te atrapan solo**, Ángel Guardián solo alarga tu muerte: mejor evitar la atrapada
@@ -203,7 +213,7 @@ Lista completa y editable en [`reglas/kindred_objetos.json`](../reglas/kindred_o
 - **Vuelve a preguntar "¿quién me mata?" en cada vuelta a base.** Si un enemigo se dispara (Katarina con
   cargas de Mejai, Viego con sus bajas), tu siguiente defensivo responde a esa persona. Rukerno Kaénico no es
   Salvavidas: se combina con Sterak (Fauces no).
-- **Recordatorio Mortal en lugar de Lord Dominik** contra quien se cura mucho (Briar, Mundo, Maestro Yi, Sylas, Zac).
+- **Recordatorio Mortal en lugar de Lord Dominik** contra quien se cura mucho (Briar, Mundo, Maestro Yi, Sylas, Zac, Kayn en forma Rhaast).
 - **Filo del Infinito:** su salto llega con el crítico acumulado (25% + 25% con Dominik). Si vas adelante,
   cómpralo en 3º o 4º; si vas parejo o atrás, defensivo en 3º. Contra AP, Cordura en 3º te da las dos cosas.
 - Con Matakrakens, Rey Arruinado, Cordura, Leyenda y botas de velocidad sigues bajo el límite de 3.0
@@ -456,7 +466,8 @@ Solo pruebas de juego. Las funciones por programar están en la [hoja de ruta](h
   mismo tipo de partida.
 - Probar la regla del minuto 10: en ~10 partidas, revisar en `momentos` si bajaron tus muertes en tu jungla del
   minuto 10 al 30 en las derrotas.
-- Probar las hipótesis de objetos: Sterak, Danza de la Muerte, Rukerno, Cordura (contra Sylas).
+- Probar las hipótesis de objetos: Sterak, Danza de la Muerte, Rukerno, Al Filo de la Cordura después del arreglo del
+  16.22 (1 partida: 25/11 vs Briar, sin muertes después).
 - Probar Brujería (Concentración Absoluta + Caminata Sobre Agua) en 8 a 10 partidas seguidas donde nadie te alcanza
   sin fallar, en lugar de Dominación. Resto de runas: Estrategia Ofensiva, Triunfo, Leyenda: Celeridad, Corte, y vida
   escalable de fragmento. Contra equipos que te pegan de lejos (poke), Dominación, porque Concentración Absoluta se
