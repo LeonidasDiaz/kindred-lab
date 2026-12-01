@@ -121,7 +121,8 @@ octubre Dominación solo va en partidas donde nadie te alcanza. **No hay evidenc
 la otra.** Se queda la regla de la Pregunta 1, con Impacto Súbito en lugar de Recuerdos Macabros (la visión no
 separa tus victorias de tus derrotas; ver sección 5).
 
-Brujería (Caminata Sobre Agua + Concentración Absoluta) no aparece en ninguna partida de Solo/Dúo importada.
+Al 29/10 Brujería (Concentración Absoluta + Caminata Sobre Agua) no aparecía en ninguna partida de Solo/Dúo; la
+prueba empezó el 01/11 y lleva 1 partida.
 
 ### Datos anteriores (16 partidas con runas, 23/10)
 
