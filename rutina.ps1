@@ -1,4 +1,5 @@
-﻿# Rutina después de cada partida: importar, anotar las partidas nuevas, ver el resumen, tus muertes y tus defensivos.
+﻿# Rutina después de cada partida: importar, foto de rango, anotar las partidas nuevas, ver el resumen, tus muertes y
+# tus defensivos.
 # Uso (desde cualquier carpeta):  .\rutina.ps1
 Set-Location $PSScriptRoot
 $env:PYTHONPATH = "src"
@@ -20,6 +21,15 @@ if ($LASTEXITCODE -ne 0) {
 # 2 y 3. Anotar cada partida que acaba de entrar, por su match_id (no 'ultima'), de la que empezó antes a la que
 #        empezó después según la hora de inicio de su caché: los match_id de Riot no siempre van en orden.
 $filas = @(Import-Csv $registro -Encoding UTF8 | Where-Object { $_.match_id -and $_.match_id -notin $antes })
+
+# 1b. Si entró alguna partida, una foto de tu rango (liga, división y LP) en registro/rango.csv. Si falla, el comando
+#     ya dijo por qué en una línea; se avisa y la rutina sigue.
+if ($filas) {
+    Write-Host ""
+    python -m kindred_lab rango guardar
+    if ($LASTEXITCODE -ne 0) { Write-Host "Aviso: no se guardó la foto de rango; la rutina sigue." }
+}
+
 if (-not $filas) {
     Write-Host "`nNo hay partidas nuevas: no se anota nada."
 } else {
@@ -63,22 +73,38 @@ python -m kindred_lab jungla --ultima
 Write-Host ""
 python -m kindred_lab objetos defensivo --ultima
 
-# 7. Commit del registro (solo ese archivo). Si git falla, se avisa y ya.
+# 7. Commit del registro (partidas.csv y rango.csv, nada más). Si git falla, se avisa y ya.
+$rango = "registro/rango.csv"
 try {
     $cambios = git status --porcelain -- $registro
     if ($LASTEXITCODE -ne 0) { throw "git status falló" }
-    if ($cambios) {
-        $enCommit = @(git show "HEAD:$registro" | ConvertFrom-Csv | ForEach-Object { $_.match_id })
-        if ($LASTEXITCODE -ne 0) { throw "git show falló" }
-        $partidas = Import-Csv $registro -Encoding UTF8 |
-            Where-Object { $_.match_id -and $_.match_id -notin $enCommit } |
-            Sort-Object { [long]($_.match_id -replace "\D", "") } -Descending
-        if ($partidas) {
-            $mensaje = ($partidas | ForEach-Object { "Partida $($_.match_id): $($_.resultado)" }) -join "; "
-        } else {
-            $mensaje = "Registro: anotaciones"
+    $cambiosRango = $null
+    if (Test-Path $rango) {
+        $cambiosRango = git status --porcelain -- $rango
+        if ($LASTEXITCODE -ne 0) { throw "git status falló" }
+    }
+    if ($cambios -or $cambiosRango) {
+        $mensaje = ""
+        if ($cambios) {
+            $enCommit = @(git show "HEAD:$registro" | ConvertFrom-Csv | ForEach-Object { $_.match_id })
+            if ($LASTEXITCODE -ne 0) { throw "git show falló" }
+            $partidas = Import-Csv $registro -Encoding UTF8 |
+                Where-Object { $_.match_id -and $_.match_id -notin $enCommit } |
+                Sort-Object { [long]($_.match_id -replace "\D", "") } -Descending
+            if ($partidas) {
+                $mensaje = ($partidas | ForEach-Object { "Partida $($_.match_id): $($_.resultado)" }) -join "; "
+            } else {
+                $mensaje = "Registro: anotaciones"
+            }
         }
-        git commit --quiet -m $mensaje -- $registro
+        $rutas = @($registro)
+        if ($cambiosRango) {
+            git add -- $rango                     # la primera vez el archivo es nuevo y commit -- ruta no lo vería
+            if ($LASTEXITCODE -ne 0) { throw "git add falló" }
+            $rutas += $rango
+            $mensaje = if ($mensaje) { "$mensaje; foto de rango" } else { "Registro: foto de rango" }
+        }
+        git commit --quiet -m $mensaje -- @rutas
         if ($LASTEXITCODE -ne 0) { throw "git commit falló" }
         Write-Host "`nCommit: $mensaje"
     }

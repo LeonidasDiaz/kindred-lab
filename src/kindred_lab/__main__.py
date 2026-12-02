@@ -19,6 +19,8 @@
   python -m kindred_lab jungla [--ultima]           (extra: visión, muertes caras y dónde mueres)
   python -m kindred_lab momentos                    (extra: en qué tramo de 5 min se tuerce la partida)
   python -m kindred_lab respaldo comprobar --repo dueño/nombre   (usa git y gh: ¿el remoto es privado?)
+  python -m kindred_lab rango guardar               (una foto de tu liga, división y LP en registro/rango.csv)
+  python -m kindred_lab rango ver                   (fotos y su cambio entre fotos y por semana; sin red)
 """
 import argparse
 import json
@@ -573,6 +575,31 @@ def cmd_objetos_defensivo(a) -> int:
     return 0
 
 
+def _match_id_reciente() -> str:
+    filas = partidas.leer_registro()
+    return partidas.mas_reciente(filas)["match_id"] if filas else ""
+
+
+def cmd_rango_guardar(a) -> int:
+    """Una foto de tu rango de Solo/Dúo en registro/rango.csv. Si no la guarda, dice por qué en una línea."""
+    from . import rango
+    try:
+        rid = _riot_id(a)
+        print(rango.guardar(rid, riot._get, lambda r: riot.puuid(r, a.region), _match_id_reciente))
+        return 0
+    except (rango.SinFoto, ValueError) as e:
+        print(f"No se guardó la foto de rango: {e}")
+        return 1
+
+
+def cmd_rango_ver(_a) -> int:
+    """Fotos guardadas, cambio entre fotos y por semana, en la escala continua. Sin red."""
+    from . import rango
+    fotos = rango.leer_fotos()
+    print("\n".join(rango.texto(fotos, rango.kindred_entre(partidas.leer_registro(), partidas.hora_inicio))))
+    return 0 if fotos else 1
+
+
 def cmd_respaldo_comprobar(a) -> int:
     """Código 0 solo si se puede hacer push: el remoto sube solo a --repo y GitHub dice que es PRIVATE."""
     from . import respaldo
@@ -682,6 +709,14 @@ def main(argv=None) -> int:
     s.add_argument("--todas", action="store_true", help="Incluye las partidas marcadas con 'excluir'")
     s.add_argument("--riot-id"); s.add_argument("--region", default=config.RIOT_REGION)
     s.set_defaults(fn=cmd_objetos_defensivo)
+
+    r = sub.add_parser("rango", help="Tu rango de Solo/Dúo: fotos de liga, división y LP (registro/rango.csv)") \
+        .add_subparsers(dest="cmd", required=True)
+    s = r.add_parser("guardar", help="Pide tu rango a la API de Riot y agrega una foto a registro/rango.csv")
+    s.add_argument("--riot-id"); s.add_argument("--region", default=config.RIOT_REGION)
+    s.set_defaults(fn=cmd_rango_guardar)
+    s = r.add_parser("ver", help="Fotos guardadas y su cambio entre fotos y por semana (sin red)")
+    s.set_defaults(fn=cmd_rango_ver)
 
     r = sub.add_parser("respaldo", help="Respaldo: comprobar que el remoto es privado antes de un push (usa git y gh)") \
         .add_subparsers(dest="cmd", required=True)

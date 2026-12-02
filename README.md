@@ -44,7 +44,8 @@ flowchart LR
 - **Registro en CSV** que la importación nunca sobrescribe: solo agrega partidas nuevas y respeta las anotaciones
   manuales (qué decidí en la selección, notas, partidas a excluir). `partidas recalcular` regenera desde la caché
   solo las columnas automáticas.
-- **Una rutina después de cada partida** (`rutina.ps1`): importa, pregunta lo que decidí en la selección, muestra
+- **Una rutina después de cada partida** (`rutina.ps1`): importa, guarda una foto de mi liga y LP (`rango guardar`; `rango ver` muestra la tendencia),
+  pregunta lo que decidí en la selección, muestra
   el resumen, mis muertes y mis defensivos de esa partida, y guarda el registro en git.
 - **Cada análisis es un módulo y un comando propio** (`temprano`, `objetivos`, `jungla`, `momentos`,
   `objetos defensivo`), con sus pruebas.
@@ -130,7 +131,7 @@ Qué sigue: [hoja de ruta](docs/hoja_de_ruta.md).
 $env:PYTHONPATH="src"; python -m unittest discover -s tests -v
 ```
 
-186 pruebas sin red: las partidas, timelines y datos de Community Dragon de `tests/` son sintéticos, con la forma
+219 pruebas sin red: las partidas, timelines y datos de Community Dragon de `tests/` son sintéticos, con la forma
 de las respuestas reales. GitHub Actions las corre en cada push.
 
 ## Licencia y aviso

@@ -21,11 +21,16 @@ def secretos(ruta: Path | None = None) -> dict:
 
 
 def clave_api() -> str:
-    """La variable de entorno RIOT_API_KEY manda; si no está, se lee secretos.json."""
+    """La variable de entorno RIOT_API_KEY manda; si no está, se lee secretos.json. Quita espacios y saltos de línea
+    de las orillas y rechaza una clave con espacios, saltos de línea u otros caracteres de control adentro: en la
+    cabecera, http.client la mostraría en su error. Ningún mensaje lleva un pedazo de la clave."""
     clave = (os.environ.get("RIOT_API_KEY") or secretos().get("riot_api_key") or "").strip()
     if not clave or clave.startswith("RGAPI-xxxx"):
         raise ValueError("Falta la clave de Riot: ponla en secretos.json (riot_api_key) "
                          "o en la variable RIOT_API_KEY. Se genera en developer.riotgames.com.")
+    if any(c.isspace() or not c.isprintable() for c in clave):
+        raise ValueError("La clave de Riot tiene espacios, saltos de línea u otros caracteres invisibles adentro: "
+                         "cópiala de nuevo de developer.riotgames.com (en secretos.json o en RIOT_API_KEY).")
     return clave
 
 

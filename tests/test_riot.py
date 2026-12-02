@@ -103,5 +103,51 @@ class TestCache(unittest.TestCase):
         self.assertEqual(api.call_count, 2)                       # se vuelve a pedir: no había caché a medias
 
 
+class TestClaveApi(unittest.TestCase):
+    """La clave se limpia en las orillas y se rechaza con espacios o saltos adentro, sin mostrar ningún pedazo."""
+
+    def clave(self, valor):
+        with mock.patch.dict(riot.os.environ, {"RIOT_API_KEY": valor}):
+            return riot.clave_api()
+
+    def test_orillas(self):
+        self.assertEqual(self.clave("  RGAPI-prueba-inventada\r\n"), "RGAPI-prueba-inventada")
+
+    def test_adentro_se_rechaza_sin_mostrarla(self):
+        for valor in ("RGAPI-prueba\nCOLA-SECRETA", "RGAPI-prueba COLA-SECRETA", "RGAPI-prueba\x00COLA-SECRETA",
+                      "RGAPI-prueba COLA-SECRETA"):
+            with self.assertRaises(ValueError) as c:
+                self.clave(valor)
+            self.assertNotIn("COLA-SECRETA", str(c.exception))
+            self.assertNotIn("RGAPI-prueba", str(c.exception))
+
+
+class TestImportarConClaveMala(unittest.TestCase):
+    """partidas importar con una clave con salto de línea: una línea de error, sin la clave, sin conectarse."""
+
+    def test_no_muestra_la_clave(self):
+        import contextlib
+        import io
+        import tempfile
+        from pathlib import Path
+        from kindred_lab import __main__ as cli, cdragon, config
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        out, err = io.StringIO(), io.StringIO()
+        conectar = mock.Mock(side_effect=AssertionError("no debía conectarse"))
+        with mock.patch.dict(riot.os.environ, {"RIOT_API_KEY": "RGAPI-prueba-inventada\nCOLA-SECRETA-123"}), \
+                mock.patch.object(riot.urllib.request, "urlopen", conectar), \
+                mock.patch.object(cdragon, "descargar", side_effect=OSError("sin red")), \
+                mock.patch.object(config, "REGISTRO_CSV", Path(d.name) / "partidas.csv"), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            codigo = cli.main(["partidas", "importar", "--riot-id", "Alguien#LAN"])
+        salida = out.getvalue() + err.getvalue()
+        self.assertEqual(codigo, 1)
+        self.assertNotIn("COLA-SECRETA", salida)
+        self.assertNotIn("prueba-inventada", salida)
+        self.assertIn("cópiala de nuevo", salida)
+        conectar.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

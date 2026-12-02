@@ -43,7 +43,8 @@ flowchart LR
   verified on. If an item's official description or a number in the game files (Community Dragon) changes, it warns until I review it.
 - **A CSV log that imports never overwrite:** they only append new matches and keep the manual notes (what I
   decided in champion select, free-text notes, matches to exclude). `partidas recalcular` rebuilds only the automatic columns from the cache.
-- **A post-game routine** (`rutina.ps1`): imports, asks what I decided in champion select, shows the summary,
+- **A post-game routine** (`rutina.ps1`): imports, saves a snapshot of my rank and LP (`rango guardar`; `rango ver` shows the trend),
+  asks what I decided in champion select, shows the summary,
   my deaths and my defensive items in that match, and commits the log to git.
 - **Each analysis is its own module and command** (`temprano`, `objetivos`, `jungla`, `momentos`,
   `objetos defensivo`), with its own tests.
@@ -133,7 +134,7 @@ What's next: [roadmap](docs/hoja_de_ruta.md) (in Spanish).
 $env:PYTHONPATH="src"; python -m unittest discover -s tests -v
 ```
 
-186 offline tests: the matches, timelines and Community Dragon data under `tests/` are synthetic, shaped like the
+219 offline tests: the matches, timelines and Community Dragon data under `tests/` are synthetic, shaped like the
 real responses. GitHub Actions runs them on every push.
 
 ## License and notice

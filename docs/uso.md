@@ -25,6 +25,7 @@ kindred-lab/
 │   ├── momentos.py    extra: en qué tramo de 5 minutos se tuerce la partida
 │   ├── respaldo.py    antes de un push: ¿el remoto es privado? (usa git y gh; los análisis no)
 │   ├── defensivo.py   extra: auditoría de tus defensivos
+│   ├── rango.py       tu rango de Solo/Dúo (league-v4): fotos en registro/rango.csv y su tendencia
 │   └── __main__.py    línea de comandos
 ├── data/
 │   ├── raw/ddragon/<version>/<idioma>/   runesReforged.json tal cual (se regenera)
@@ -47,9 +48,10 @@ kindred-lab/
 ├── referencia/objetos_16.15.1_manual.json  archivo manual original de objetos, sin cambios
 ├── referencia/kindred_2026_manual.json     datos de Kindred hechos a mano, sin cambios
 ├── registro/partidas.csv    tu registro de partidas (lo llena `partidas importar`)
+├── registro/rango.csv       fotos de tu liga, división y LP (las agrega `rango guardar`; solo crece)
 ├── registro/partidas_respaldo.csv  respaldo viejo (oct. 2026); sus anotaciones ya están en partidas.csv
 ├── ejemplos/partidas_ejemplo.csv   14 partidas inventadas para probar `partidas resumen --registro` sin clave
-├── rutina.ps1               después de cada partida: importar, anotar la última, resumen, tus muertes y tus defensivos
+├── rutina.ps1               después de cada partida: importar, foto de rango, anotar, resumen, tus muertes y tus defensivos
 ├── publicar.ps1             copia la parte pública a ..\kindred-lab-publico (no se publica él mismo)
 ├── secretos.json            tu clave de Riot y tu Riot ID (lo creas tú; en .gitignore)
 ├── secretos.ejemplo.json    plantilla de lo anterior
@@ -320,6 +322,36 @@ tus muertes, tus muertes en tu jungla, tus participaciones en bajas, cuánto oro
 ese tramo y la diferencia de oro al final del tramo. Al final, en qué tramo cada derrota quedó atrás en oro
 para ya no recuperarse. Sirve para buscar la causa antes del Barón o del 4º dragón, que suelen ser la consecuencia.
 
+## Rango y LP
+
+```powershell
+python -m kindred_lab rango guardar    # una foto de tu rango de Solo/Dúo (usa la API de Riot)
+python -m kindred_lab rango ver        # las fotos y su tendencia (sin red)
+```
+
+`rango guardar` pide tu entrada de Solo/Dúo (`RANKED_SOLO_5x5`) a league-v4
+(`/lol/league/v4/entries/by-puuid/{puuid}`, en el host de la plataforma `la1`; tu PUUID sale de tu Riot ID con
+account-v1) y agrega una fila a `registro/rango.csv`: fecha y hora local, liga, división, LP, victorias y derrotas de
+la temporada y el `match_id` más reciente del registro en ese momento. Solo agrega: el temporal es el archivo actual
+más la fila nueva, se comprueba y se relee antes de reemplazarlo, y la versión anterior queda en `rango.csv.bak`. Sin
+clasificación (lista vacía o 404), sin red, clave caducada, error de la API o respuesta inesperada: no escribe nada y
+dice por qué en una línea, sin la clave ni la URL (que lleva tu PUUID). La rutina lo corre sola si entró alguna partida.
+
+`rango ver` muestra, sin sacar conclusiones:
+- Cada foto con sus **puntos**, una escala continua: 400 por liga y 100 por división, más los LP (Platino I con 95 LP
+  = 1995; Esmeralda IV con 0 LP = 2000). Así subir de división no parece una caída de LP. Maestro, Gran Maestro y
+  Retador no tienen divisiones: comparten la base de Maestro, más sus LP.
+- Entre cada par de fotos: el cambio de puntos y cuántas partidas hubo (por el cambio en victorias y derrotas). Las
+  compara con las de Kindred del registro entre los `match_id` de las dos fotos (sin remakes; las excluidas cuentan,
+  porque se jugaron). Si coinciden, da el LP por partida, marcado "aproximado" si hubo más de una; si no, dice
+  "la API cuenta N partidas más que las de Kindred del registro entre esas fotos" (pueden ser de otros campeones o
+  partidas aún sin importar) y no da LP por partida. Si las victorias o derrotas bajan, "nueva
+  temporada, no comparable".
+- Por semana (lunes a domingo, hora local): la última foto de la semana contra la última de la semana anterior con
+  fotos (si no es la inmediata, lo dice). Una semana sin fotos aparece como "sin fotos".
+
+`registro/rango.csv` no se publica (`registro/` no está en la lista blanca de `publicar.ps1`).
+
 ## Publicación
 Este repositorio de trabajo es privado: guarda tu registro de partidas.
 
@@ -339,7 +371,8 @@ con `publicar.ps1`; nunca la agregues como remoto de este repositorio:
   Markdown, `#` en PowerShell), como el nombre del respaldo en este manual y el push de `rutina.ps1`, y convierte en
   texto los enlaces a `docs/revisiones/`, que no se publica. Si después quedara el nombre del repositorio privado,
   una marca o uno de esos enlaces, no publica.
-- Antes del commit busca tu clave, tu Riot ID (sin espacios ni mayúsculas), match_id reales, tus correos privados
+- Antes del commit busca tu clave, tu Riot ID (sin espacios ni mayúsculas), tu PUUID (sacado sin red de la caché de
+  partidas; si no lo encuentra, no publica), match_id reales, tus correos privados
   (todos los de autor del historial privado menos el `noreply`, aunque cambies tu `user.email`) y
   cualquier `RGAPI-` con forma de clave; si encuentra algo, no publica y solo dice en qué archivo.
 - Corre las pruebas y `reglas validar` en la copia pública.
@@ -357,15 +390,17 @@ con `publicar.ps1`; nunca la agregues como remoto de este repositorio:
    .\rutina.ps1
    ```
 
-   Importa (hasta la primera partida ya registrada) y, por cada partida que acaba de entrar, te muestra su fecha,
+   Importa (hasta la primera partida ya registrada); si entró alguna partida, guarda una foto de tu rango con
+   `rango guardar` (si falla, avisa y sigue). Por cada partida que acaba de entrar, te muestra su fecha,
    resultado, KDA y enemigos, te pregunta si en la selección decidiste que alguien te alcanzaba (si/no) y la lección
    de la partida (opcional), y los guarda con `partidas anotar <match_id>`. Si entraron varias, van de la que
    empezó antes a la que empezó después (hora de inicio de la caché; los `match_id` no siempre van en orden). Después
    muestra `partidas resumen`, luego `jungla --ultima` (tus
    muertes de la partida que acabas de jugar) y `objetos defensivo --ultima` (tus defensivos en ella). Si la importación falla
-   (p. ej. clave caducada) se detiene; si no entró ninguna partida nueva, no anota nada. Al final, si `registro/partidas.csv` cambió, hace
-   commit solo de ese archivo con el mensaje `Partida <match_id>: <resultado>` (una por cada partida nueva; si solo
-   cambiaron anotaciones, `Registro: anotaciones`). Si git falla, avisa y no se detiene. Si Windows no deja correr scripts:
+   (p. ej. clave caducada) se detiene; si no entró ninguna partida nueva, no anota nada. Al final, si `registro/partidas.csv` o `registro/rango.csv` cambiaron, hace
+   commit solo de esos archivos con el mensaje `Partida <match_id>: <resultado>` (una por cada partida nueva; si solo
+   cambiaron anotaciones, `Registro: anotaciones`), más `; foto de rango` si hay foto nueva (`Registro: foto de rango`
+   si es lo único). Si git falla, avisa y no se detiene. Si Windows no deja correr scripts:
    `powershell -ExecutionPolicy Bypass -File .\rutina.ps1`.
 
 ## Pruebas

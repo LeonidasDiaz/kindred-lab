@@ -14,8 +14,8 @@ Todas las secundarias de abajo son de filas distintas (comprobado con Data Drago
 - Fijas: Precisión + Triunfo + Leyenda: Celeridad — Decisión (sin datos) — `runas: fijas`
 - Te alcanzan: Valor, Coraza Ósea (AD) o Acondicionamiento (AP) [fila 2] + Inquebrantable [fila 3] — Decisión (sin datos) — `runas: preguntas.alcance_temprano.si`, `tipo_de_dano`
 - Acondicionamiento no actúa hasta el minuto 12: si el peligro temprano es AD (p. ej. Lee Sin), Coraza Ósea — Decisión (sin datos) — `runas: notas[3]`
-- No te alcanzan, durante la prueba: Brujería, Concentración Absoluta [fila 2] + Caminata Sobre Agua [fila 3] — En prueba (1 de 8 a 10) — `runas: preguntas.alcance_temprano.no.nota`
-- No te alcanzan, contra mucho poke (o sin prueba): Dominación, Impacto Súbito [fila 1] + Cazador de Tesoros [fila 3] — Decisión (sin datos) — `runas: preguntas.alcance_temprano.no`
+- No te alcanzan, durante la prueba (también contra poke; anota en la lección si había mucho poke): Brujería, Concentración Absoluta [fila 2] + Caminata Sobre Agua [fila 3] — En prueba (1 de 8 a 10) — `runas: preguntas.alcance_temprano.no.nota`
+- No te alcanzan, después de la prueba (y contra mucho poke): Dominación, Impacto Súbito [fila 1] + Cazador de Tesoros [fila 3] — Decisión (sin datos) — `runas: preguntas.alcance_temprano.no`
 - Fila 3 de Precisión según la secundaria: La Última Batalla con Valor, Corte con daño — Sin conteo — `runas: notas[0]`, `[1]`
 - Estrategia Ofensiva por defecto; Cadencia Letal solo en peleas largas contra tanques — Decisión (sin datos) — `runas: preguntas.duracion_peleas`
 - Valor contra daño verdadero (Maestro Yi, Vayne, Fiora, Camille): Coraza Ósea o Acondicionamiento [fila 2] + Crecimiento Excesivo [fila 3] — Hipótesis (2: neutral, 1 victoria y 1 derrota) — `runas: excepciones[1]`
@@ -65,7 +65,7 @@ Todas las secundarias de abajo son de filas distintas (comprobado con Data Drago
 - Mismo lado de inicio: eres la contraemboscada; cangrejo solo con ventaja — Decisión (sin datos) — hallazgos §4
 - Compañero que sabotea: silencia, juega con los carriles que siguen jugando, reporta y `--excluir` — Decisión (sin datos) — hallazgos §4
 - Jungla rival que escala → róbale; de presión temprana → contraemboscala — Hipótesis (1: a favor, la partida de origen, cada una) — hallazgos §4
-- Partidas de Dominación (nadie te alcanza): farmear tranquilo y escalar también funciona — Sin diferencia (57 partidas: 11 de 15 contra 24 de 42; casi todas de marzo) — hallazgos §4
+- Partidas de Dominación (nadie te alcanza): farmear tranquilo y escalar — Sin diferencia (57 partidas: 11 de 15 contra 24 de 42; casi todas de marzo) — hallazgos §4
 - Una baja sin objetivo es media baja: después de cada baja, toma algo (placas, cangrejo, dragón, su jungla) — Decisión (sin datos) — hallazgos §7
 - Si avisaste y el carril no escuchó, no vayas a morir con él: cambia la baja por un objetivo — Decisión (sin datos) — hallazgos §7
 - Si mueres en los 90 s antes de un dragón o Barón, el enemigo se lo lleva el 68% de las veces (46% si sigues vivo); es un dato, no se sabe si es causa — Asociación (513 objetivos en 95 partidas) — hallazgos §5

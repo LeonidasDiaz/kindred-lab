@@ -76,8 +76,8 @@ La fila 3 que va con cada secundaria (La Última Batalla con Valor, Corte con da
 compararla con `partidas resumen`, como dicen las notas de `kindred_runas.json`.
 
 **Valor solo si alguien te alcanza sin fallar:** *[Decisión (sin datos)]* Una habilidad que no se puede esquivar, como la W de Pantheon, el R
-de Jarvan o la W de Ryze. Si nadie te alcanza así, ve a daño (Brujería mientras dura la prueba *[En prueba (1 de 8 a 10)]*; Dominación contra
-mucho poke *[Decisión (sin datos)]*), aunque el jungla enemigo sea de presión temprana. Valor "por si acaso" te quita las partidas donde el
+de Jarvan o la W de Ryze. Si nadie te alcanza así, ve a daño (Brujería mientras dura la prueba, también contra mucho poke *[En prueba (1 de 8 a 10)]*;
+Dominación contra mucho poke, después de la prueba *[Decisión (sin datos)]*), aunque el jungla enemigo sea de presión temprana. Valor "por si acaso" te quita las partidas donde el
 daño rinde. Ejemplo: el 30/10, contra Viego, Lux y Seraphine, elegiste Valor sin que nadie te
 alcanzara sin fallar.
 
@@ -298,7 +298,7 @@ Es un plan de juego *[Decisión (sin datos)]*, no sale de los datos: participar 
   vs Cho'Gath (27/10): robándole la jungla nunca fue un problema (victoria).
 - *[Hipótesis (1: a favor, la partida de origen)]* **Jungla de presión temprana** (Lee Sin, Rengar, Briar, Wukong, Viego, Graves: 8 de 15 muertes de tu equipo antes del min 15 el 27/10): síguelo y contraemboscalo; robarle
   no lo frena.
-- *[Sin diferencia (57 partidas: 11 de 15 contra 24 de 42; casi todas de marzo)]* **Partidas de Dominación** (nadie te alcanza): farmear tranquilo y escalar también funciona. En 11 de tus 35
+- *[Sin diferencia (57 partidas: 11 de 15 contra 24 de 42; casi todas de marzo)]* **Partidas de Dominación** (nadie te alcanza): farmear tranquilo y escalar. En 11 de tus 35
   victorias con Dominación no participaste en ninguna baja antes del minuto 5. Con las derrotas: sin participar en
   bajas antes del minuto 5 ganaste 11 de 15, y participando, 24 de 42; con tan pocas partidas no se ha medido una
   diferencia. Casi todas estas partidas son de marzo (otra época).
@@ -504,8 +504,9 @@ Solo pruebas de juego. Las funciones por programar están en la [hoja de ruta](h
   16.22 (0 partidas en su caso: la única, 25/11 vs Briar, fue contra un equipo AD).
 - *[En prueba (1 de 8 a 10)]* Probar Brujería (Concentración Absoluta + Caminata Sobre Agua) en 8 a 10 partidas seguidas donde nadie te alcanza
   sin fallar, en lugar de Dominación. Resto de runas: Estrategia Ofensiva, Triunfo, Leyenda: Celeridad, Corte, y vida
-  escalable de fragmento. Contra equipos que te pegan de lejos (poke), Dominación, porque Concentración Absoluta se
-  apaga por debajo del 70% de vida. Comparar contra Dominación de octubre (6 de 11) con `partidas resumen`, y revisar
+  escalable de fragmento. También contra equipos que te pegan de lejos (poke), aunque Concentración Absoluta se
+  apaga por debajo del 70% de vida: en la lección se anota si había mucho poke, para separar esas partidas después.
+  Dominación contra poke vuelve después de la prueba. Comparar contra Dominación de octubre (6 de 11) con `partidas resumen`, y revisar
   en `momentos` y `jungla` que no suban las muertes en tu jungla ni las muertes caras.
 - *[Sin conteo]* Después de terminar la prueba de Brujería, probar en Dominación: **Golpe Bajo** en lugar de Impacto Súbito cuando
   **tu** equipo tiene mucho control (varios entre Leona, Nautilus, Malphite, Amumu, Sejuani...). Golpe Bajo se activa
